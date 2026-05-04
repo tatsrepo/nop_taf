@@ -1,0 +1,266 @@
+﻿@*WDV006*@
+@using Nop.Core.Domain.Catalog
+@model ProductModel
+
+@if (Model.Id > 0)
+{
+	<div id="featuretechnology-edit">
+		<ul>
+			<li @Html.RenderSelectedTabIndex(0, 0)>
+				@T("Admin.Catalog.Products.FeatureTechnology.Features")
+			</li>
+			<li>
+				@T("Admin.Catalog.Products.FeatureTechnology.Technology")
+			</li>
+		</ul>
+		<div>
+			<div class="options" style="margin-bottom:5px; text-align:right;" >
+				<a href="../CreateFeatures/@Model.Id" class="k-button">@T("Admin.Common.AddNew") Feature</a>
+			</div>
+			@TabFeatures()
+		</div>
+		<div>
+			<div class="options" style="margin-bottom:5px; text-align:right;" >
+				<a href="../CreateTechnology/@Model.Id" class="k-button">@T("Admin.Common.AddNew") Technology</a>
+			</div>
+			@TabTechnology()
+		</div>
+	</div>
+	<script>
+		$(document).ready(function()
+		{
+			$("#featuretechnology-edit").kendoTabStrip(
+			{
+				animation: { open: { effects: "fadeIn" } }
+			});
+		});
+	</script>
+}
+else
+{
+	@T("Admin.Catalog.Products.FeatureTechnology.SaveBeforeEdit")
+}
+
+@helper TabFeatures()
+{
+	<div id="features-grid"></div>
+	<script>
+		$(document).ready(function ()
+		{
+			$("#features-grid").kendoGrid(
+			{
+				dataSource:
+				{
+					type: "json",
+					transport:
+					{
+						read:
+						{
+							url: "@Html.Raw(Url.Action("ListFeatures", "Product", new { productId = Model.Id }))",
+							type: "POST",
+							dataType: "json",
+							data: addAntiForgeryToken
+						}
+					},
+					schema:
+					{
+						data: "Data",
+						total: "Total",
+						errors: "Errors",
+						model:
+						{
+							id: "Id",
+							fields:
+							{
+								Id: { editable: false, type: "number"},
+								ProductId: { editable: false, type: "number" },
+								Description: { editable: true, type: "string" },
+								PictureId: { editable: false, type: "number" },
+								DisplayOrder: { editable: true, type: "number" },
+								ImportImageName: { editable: true, type: "string" }
+							}
+						}
+					},
+					requestEnd: function(e)
+					{
+						if (e.type == "create" || e.type == "update")
+						{
+							this.read();
+						}
+					},
+					error: function(e)
+					{
+						display_kendoui_grid_error(e);
+						// Cancel the changes
+						this.cancelChanges();
+					},
+					serverPaging: true,
+					serverFiltering: true,
+					serverSorting: true
+				},
+				pageable:
+				{
+					refresh: true,
+					numeric: false,
+					previousNext: false,
+					info: false
+				},
+				scrollable: false,
+				columns:
+				[
+                    {
+                    	field: "Description",
+                    	title: "D e s c r i p t i o n",
+                    	encoded: false
+                    },
+                    {
+                    	field: "DisplayOrder",
+                    	title: "Display Order",
+                    	width: 20,
+                    	format: "{0:0}",
+                    	template: '<center>#=DisplayOrder#</center>'
+                    },
+					{
+						title: " ",
+						field: "Id",
+						width: 100,
+						template: '<center><a style="text-align:center;" href="../EditFeatures/#=Id#" class="k-button k-button-icontext k-grid-edit"><span class="k-icon k-edit"></span>Edit</a></center>'
+					},
+                    {
+                    	title: " ",
+                    	field: "Id",
+                    	width: 100,
+                    	template: '<center><a style="text-align:center;" href="../DeleteFeatures/#=Id#" class="k-button k-button-icontext k-grid-delete"><span class="k-icon k-delete"></span>Delete</a></center>'
+                    }
+				]
+			});
+		});
+	</script>
+	<input type="submit" id="btnRefreshFeatures" style="display: none" />
+	<script type="text/javascript">
+		$(document).ready(function ()
+		{
+			$('#btnRefreshFeatures').click(function ()
+			{
+				//refresh grid
+				var grid = $("#features-grid").data('kendoGrid');
+				grid.dataSource.read();
+
+				//return false to don't reload a page
+				return false;
+			});
+		});
+	</script>
+}
+
+@helper TabTechnology()
+{
+	<div id="technology-grid"></div>
+	<script>
+		$(document).ready(function ()
+		{
+			$("#technology-grid").kendoGrid(
+			{
+				dataSource:
+				{
+					type: "json",
+					transport:
+					{
+						read:
+						{
+							url: "@Html.Raw(Url.Action("ListTechnology", "Product", new { productId = Model.Id }))",
+							type: "POST",
+							dataType: "json",
+							data: addAntiForgeryToken
+						}
+					},
+					schema:
+					{
+						data: "Data",
+						total: "Total",
+						errors: "Errors",
+						model:
+						{
+							id: "Id",
+							fields:
+							{
+								Id: { editable: false, type: "number" },
+								ProductId: { editable: false, type: "number" },
+								Description: { editable: true, type: "string" },
+								PictureId: { editable: false, type: "number" },
+								DisplayOrder: { editable: true, type: "number" },
+								ImportImageName: { editable: true, type: "string" }
+							}
+						}
+					},
+					requestEnd: function (e)
+					{
+						if (e.type == "create" || e.type == "update")
+						{
+							this.read();
+						}
+					},
+					error: function (e)
+					{
+						display_kendoui_grid_error(e);
+						// Cancel the changes
+						this.cancelChanges();
+					},
+					serverPaging: true,
+					serverFiltering: true,
+					serverSorting: true
+				},
+				pageable:
+				{
+					refresh: true,
+					numeric: false,
+					previousNext: false,
+					info: false
+				},
+				scrollable: false,
+				columns:
+				[
+                    {
+                    	field: "Description",
+                    	title: "D e s c r i p t i o n",
+                    	encoded: false
+                    },
+                    {
+                    	field: "DisplayOrder",
+                    	title: "Display Order",
+                    	width: 20,
+                    	format: "{0:0}",
+                    	template: '<center>#=DisplayOrder#</center>'
+                    },
+					{
+						title: " ",
+						field: "Id",
+						width: 100,
+						template: '<center><a style="text-align:center;" href="../EditTechnology/#=Id#" class="k-button k-button-icontext k-grid-edit"><span class="k-icon k-edit"></span>Edit</a></center>'
+					},
+                    {
+                    	title: " ",
+                    	field: "Id",
+                    	width: 100,
+                    	template: '<center><a style="text-align:center;" href="../DeleteTechnology/#=Id#" class="k-button k-button-icontext k-grid-delete"><span class="k-icon k-delete"></span>Delete</a></center>'
+                    }
+				]
+			});
+		});
+	</script>
+	<input type="submit" id="btnRefreshTechnology" style="display: none" />
+	<script type="text/javascript">
+		$(document).ready(function ()
+		{
+			$('#btnRefreshTechnology').click(function ()
+			{
+				//refresh grid
+				var grid = $("#technology-grid").data('kendoGrid');
+				grid.dataSource.read();
+
+				//return false to don't reload a page
+				return false;
+			});
+		});
+	</script>
+}

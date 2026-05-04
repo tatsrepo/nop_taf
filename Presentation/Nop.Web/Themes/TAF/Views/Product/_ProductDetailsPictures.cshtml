@@ -1,0 +1,49 @@
+﻿@model ProductDetailsModel
+@using Nop.Web.Models.Catalog;
+@{
+	Html.AddScriptParts("~/Themes/TAF/Content/multizoom/multizoom.js");
+	Html.AddCssFileParts("~/Themes/TAF/Content/multizoom/multizoom.css");
+}
+
+<div class="gallery">
+	<div class="targetarea picture">
+		<img id="multizoom" src="@Model.DefaultPictureModel.ImageUrl" alt="@Model.DefaultPictureModel.AlternateText" title="@Model.DefaultPictureModel.Title" />
+		@if (Model.IsNew)
+		{
+		<span style="position:absolute;top:18px;right:0px;width:204px;padding-top:4px;padding-bottom:4px;font-weight:bold;text-align:center;background-color:#ffca26;">N E W</span>
+		}
+		@if (Model.IsSale)
+		{
+		<span style="position:absolute;top:18px;right:0px;width:204px;padding-top:4px;padding-bottom:4px;font-weight:bold;text-align:center;color:#fff;background-color:#ee2d3d;">S A L E</span>
+			@*<img class="saleitembanner" src="~/Themes/TAF/Content/images/tag_sale.gif" />*@
+		}
+	</div>
+	@if (Model.PictureModels.Count > 1)
+	{
+	<div class="multizoom thumbs picture-thumbs">
+		@foreach (var picture in Model.PictureModels)
+		{
+		<a href="@picture.FullSizeImageUrl" data-large="@picture.FullSizeImageUrl">
+			<img src="@picture.ImageUrl" alt="@picture.AlternateText" title="@picture.Title" />
+		</a>
+		}
+	</div>
+	}
+</div>
+
+<script type="text/javascript">
+	$(document).ready(function ($)
+	{
+		if ($(window).width() > 1120)
+		{
+			$('#multizoom').addimagezoom({
+				speed: 1000,
+				zoomrange: [2, 10],
+				magnifiersize: [450, 350],
+				magnifierpos: 'right',
+				cursorshadecolor: '#fdffd5',
+				cursorshade: true
+			});
+		}
+	});
+</script>

@@ -1,0 +1,109 @@
+﻿@{
+	Layout = "";
+}
+@model Nop.Plugin.Payments.Laybuy.Models.ConfigurationModel
+@using Nop.Web.Framework;
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.TaskIdId):
+			</td>
+			<td class="adminData">
+				@Model.TaskIdId
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.CurrencyCode):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.CurrencyCode, new { style = "width:200px;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.CurrencyCode)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MerchantCode):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.MerchantCode, new { style = "width:200px;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.MerchantCode)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.APIKey):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.APIKey, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.APIKey)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.OrderEndPoint):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.OrderEndPoint, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.OrderEndPoint)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.ReturnUrl):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.ReturnUrl, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.ReturnUrl)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.ConfirmEndPoint):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.ConfirmEndPoint, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.ConfirmEndPoint)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.PurgeAfter):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.PurgeAfter)
+				@Html.ValidationMessageFor(model => model.PurgeAfter)
+			</td>
+		</tr>
+
+		@*WDV032*@
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MediaId):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MediaId)
+				@Html.ValidationMessageFor(model => model.MediaId)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle"></td>
+			<td class="adminData">
+				<br /><br />
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+	</table>
+
+}

@@ -1,0 +1,42 @@
+﻿@{Layout = "_AdminLayout.cshtml";}
+@model Nop.Plugin.Misc.CorpQueryPlugin.Models.SettingsModel
+@using Nop.Web.Framework;
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<a href="/Plugin/ConfigureMiscPlugin?systemName=Misc.CorpQueryPlugin">Back</a>
+	<p><b>Customer test:</b></p>
+	<p>Enter a customer alt code to test</p>
+	<p>
+		Alt code:
+		<input id="altcode" type="text" value="120189" />
+	</p>
+	<p>
+		Type:
+		<input id="custtype" type="text" value="-1" />
+	</p>
+	<p>
+		<button id="testbtn" type="button" name="save" class="t-button">Test</button>
+	</p>
+	<div id="result"></div>
+	<script>
+		$('#testbtn').click(function ()
+		{
+			$('#result').text('Querying...');
+			$.ajax({
+				url: '/Plugins/CorpQueryPlugin/TestCustomer',
+				type: "post",
+				data:
+				{
+					AltCode: $("#altcode").val(),
+					CustomerType: $("#custtype").val(),
+				},
+				success: function (data)
+				{
+					$('#result').text(JSON.stringify(data));
+				}
+			});
+		});
+	</script>
+}

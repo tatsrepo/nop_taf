@@ -1,0 +1,234 @@
+﻿@model RegisterModel
+@using Nop.Web.Models.Customer;
+@{
+	Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+	Html.AddTitleParts(T("PageTitle.Register").Text);
+}
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<div class="page registration-page">
+		<div class="page-title">
+			<h1>ClubFit™ member online registration</h1>
+		</div>
+		<hr />
+		<p>Thanks, we've located your ClubFit™ number. Please confirm your details before we create your account.</p>
+		<div class="page-body">
+			@{
+				var validationSummary = Html.ValidationSummary(true);
+			}
+			@if (!MvcHtmlString.IsNullOrEmpty(validationSummary))
+			{
+				<div class="message-error">@validationSummary</div>
+			}
+			@Html.Partial("_ExternalAuthentication.AssociateMessage")
+
+
+			<div class="fieldset">
+				<div class="title">
+					<h1>my details</h1>
+				</div>
+				<div class="form-fields">
+					<div class="inputs">
+						@Html.LabelFor(model => model.FirstName, new { }, ":")
+						@Html.EditorFor(model => model.FirstName)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.FirstName)
+					</div>
+					<div class="inputs">
+						@Html.LabelFor(model => model.LastName, new { }, ":")
+						@Html.EditorFor(model => model.LastName)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.LastName)
+					</div>
+					<div class="inputs">
+						@Html.LabelFor(model => model.Email, new { }, ":")
+						@Html.EditorFor(model => model.Email)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.Email)
+					</div>
+					<div class="inputs">
+						@Html.LabelFor(model => model.Phone, new { }, ":")
+						@Html.EditorFor(model => model.Phone)
+						@if (Model.PhoneRequired)
+						{
+							@Html.RequiredHint()
+						}
+						@Html.ValidationMessageFor(model => model.Phone)
+					</div>
+					<div class="inputs">
+						<label>@T("Account.Fields.Gender"):</label>
+						<div class="gender">
+							<span class="male">
+								@Html.RadioButton("Gender", "M", (Model.Gender == "M"), new { id = "gender-male" })
+								<label class="forcheckbox" for="gender-male">@T("Account.Fields.Gender.Male")</label>
+							</span>
+							<span class="female">
+								@Html.RadioButton("Gender", "F", (Model.Gender == "F"), new { id = "gender-female" })
+								<label class="forcheckbox" for="gender-female">@T("Account.Fields.Gender.Female")</label>
+							</span>
+						</div>
+					</div>
+					<div class="inputs date-of-birth">
+						<label>@T("Account.Fields.DateOfBirth"):</label>
+						@Html.DatePickerDropDowns(Html.FieldNameFor(x => x.DateOfBirthDay),
+							Html.FieldNameFor(x => x.DateOfBirthMonth),
+							Html.FieldNameFor(x => x.DateOfBirthYear),
+							DateTime.Now.Year - 110,
+							DateTime.Now.Year,
+							Model.DateOfBirthDay,
+							Model.DateOfBirthMonth,
+							Model.DateOfBirthYear)
+						@if (Model.DateOfBirthRequired)
+						{
+							@Html.RequiredHint()
+						}
+						@Html.ValidationMessageFor(model => model.DateOfBirthDay)
+						@Html.ValidationMessageFor(model => model.DateOfBirthMonth)
+						@Html.ValidationMessageFor(model => model.DateOfBirthYear)
+					</div>
+				</div>
+			</div>
+			@if (Model.StreetAddressEnabled || Model.StreetAddress2Enabled || Model.ZipPostalCodeEnabled || Model.CityEnabled || Model.CountryEnabled)
+			{
+				<div class="fieldset">
+					<div class="title">
+						<h1>my address</h1>
+					</div>
+					<div class="form-fields">
+						@if (Model.StreetAddressEnabled)
+						{
+							<div class="inputs">
+								@Html.LabelFor(model => model.StreetAddress, new { }, ":")
+								@Html.EditorFor(model => model.StreetAddress)
+								@if (Model.StreetAddressRequired)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.StreetAddress)
+							</div>
+						}
+						@if (Model.StreetAddress2Enabled)
+						{
+							<div class="inputs">
+								@Html.LabelFor(model => model.StreetAddress2, new { }, ":")
+								@Html.EditorFor(model => model.StreetAddress2)
+								@if (Model.StreetAddress2Required)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.StreetAddress2)
+							</div>
+						}
+						@if (Model.ZipPostalCodeEnabled)
+						{
+							<div class="inputs">
+								@Html.LabelFor(model => model.ZipPostalCode, new { }, ":")
+								@Html.EditorFor(model => model.ZipPostalCode)
+								@if (Model.ZipPostalCodeRequired)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.ZipPostalCode)
+							</div>
+						}
+						@if (Model.CityEnabled)
+						{
+							<div class="inputs">
+								@Html.LabelFor(model => model.City, new { }, ":")
+								@Html.EditorFor(model => model.City)
+								@if (Model.CityRequired)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.City)
+							</div>
+						}
+						@if (Model.CountryEnabled)
+						{
+							<div class="inputs">
+								@Html.LabelFor(model => model.CountryId, new { }, ":")
+								@Html.DropDownList("CountryId", Model.AvailableCountries)
+								@if (Model.CountryRequired)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.CountryId)
+							</div>
+						}
+						@if (Model.CountryEnabled && Model.StateProvinceEnabled)
+						{
+							<div class="inputs">
+								@Html.LabelFor(model => model.StateProvinceId, new { }, ":")
+								@Html.DropDownList("StateProvinceId", Model.AvailableStates)
+								@if (Model.StateProvinceRequired)
+								{
+									@Html.RequiredHint()
+								}
+								@Html.ValidationMessageFor(model => model.StateProvinceId)
+								<span id="states-loading-progress" style="display: none;" class="please-wait">@T("Common.Wait...")</span>
+							</div>
+						}
+					</div>
+				</div>
+			}
+			<div class="fieldset">
+				<div class="title">
+					<h1>my password</h1>
+				</div>
+				<div class="form-fields">
+					<div class="inputs">
+						@Html.LabelFor(model => model.Password, new { }, ":")
+						@Html.EditorFor(model => model.Password)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.Password)
+					</div>
+					<div class="inputs">
+						@Html.LabelFor(model => model.ConfirmPassword, new { }, ":")
+						@Html.EditorFor(model => model.ConfirmPassword)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.ConfirmPassword)
+					</div>
+					@if (Model.HoneypotEnabled)
+					{
+						@Html.Raw(Html.GenerateHoneypotInput())
+					}
+				</div>
+			</div>
+			@if (Model.AcceptPrivacyPolicyEnabled)
+			{
+				<script type="text/javascript">
+					$(document).ready(function ()
+					{
+						$('#register-button').click(function ()
+						{
+							if ($('#accept-privacy-policy').is(':checked'))
+							{
+								//do some stuff
+								return true;
+							}
+							else
+							{
+								//just show validation errors, dont post
+								alert('@Html.Raw(HttpUtility.JavaScriptStringEncode(T("Account.Fields.AcceptPrivacyPolicy.Required").Text))');
+								return false;
+							}
+						});
+					});
+				</script>
+				<div class="accept-privacy-policy">
+					<input id="accept-privacy-policy" type="checkbox" name="accept-privacy-policy" />
+					<label style="font-weight:normal !important;margin-bottom:0 !important;" for="accept-privacy-policy">&nbsp;I agree to the&nbsp;</label>
+					<span onclick="javascript:OpenWindow('@Url.RouteUrl("TopicPopup", new { SystemName = "Terms and Conditions" })', 450, 500, true)"><strong>Terms &amp; Conditions</strong></span>
+					&nbsp;and&nbsp;
+					<span onclick="javascript:OpenWindow('@Url.RouteUrl("TopicPopup", new { SystemName = "Privacy Policy" })', 450, 500, true)"><strong>Privacy Policy</strong></span>
+				</div>
+			}
+			<br /><br />
+			<div class="buttons">
+				<input type="submit" class="button-1 rounded-button" value="Confirm Registration" />
+			</div>
+		</div>
+	</div>
+}

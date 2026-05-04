@@ -1,0 +1,91 @@
+DataConnectionString: Data Source=dotcom\SQLEXPRESS;Initial Catalog=TAFeComWeb;Integrated Security=False;Persist Security Info=False;User ID=NOP;Password=nop
+
+WDV000	-				-	Initial Mods
+							ToDo On Live
+							*	Table-ProductAttributeValue->Field-AttributeInterfaceID: set allow nulls = true: 
+							*	insert into LocaleStringResource (LanguageId,ResourceName,ResourceValue) values
+								 (1,'Admin.Catalog.Products.ProductAttributes.Attributes.Values.Fields.NoShow', 'No Show'),
+								 (1,'Admin.Catalog.Products.ProductAttributes.Attributes.Values.Fields.NoShow.Hint', 'Show/Hide Attribute');
+WDV001	-	2016-Aug-05	-	Added Google Tag Manager
+WDV002	-	2016-Aug-09	-	Added FaceBook Pixel Code
+WDV003	-	2016-Aug-12	-	Added Meta Title - Removed Meta Title - Force Title to be Meta Title if not blank
+WDV004	-	2016-Aug-16	-	Delete Invalid Pictures (Id in Product_Picture_Mappings but not in Pictures)
+WDV005	-	2016-Aug-16	-	Payment notification sending email even when not ticked
+WDV006	-	2016-Aug-24	-	Product Features/Technology Tab Changed from Telerik to Kendo=======
+WDV007	-	2016-Oct-17	-	Facebook Pixel Code
+							View content - Track key page views (ex: product page, landing page, article)
+								fbq('track', 'ViewContent');
+
+								Added to script below to Topic on Admin->Configuration->Topics
+								<script>
+									fbq('track', 'ViewContent');
+								</script>
+							x-Search - Track searches on your website (ex: product searches)
+								fbq('track', 'Search');
+								Added to :	Nop.Web/Themes/TAF/Views/Catalog/Search.cshtml
+							x-Add to cart - Track when items are added to a shopping cart (ex: click, landing page on Add to Cart button)
+								fbq('track', 'AddToCart');
+								Added to :	Nop.Web/Themes/Scripts/public.ajaxcart.js
+							x-Add to wishlist	- Track when items are added to a wishlist (ex: click, landing page on Add to Wishlist button)
+								fbq('track', 'AddToWishlist');
+								Added to :	Nop.Web/Themes/Scripts/public.ajaxcart.js
+							x-Initiate checkout - Track when people enter the checkout flow (ex: click, landing page on checkout button)
+								fbq('track', 'InitiateCheckout');
+								Added to :	Nop.Web/Themes/TAF/Views/Checkout/OnePageCheckout.cshtml
+							x-Add payment info - Track when payment information is added in the checkout flow (ex: click, landing page on billing info)
+								fbq('track', 'AddPaymentInfo');
+								Added to :	Nop.Web/Themes/Scripts/public.onepagecheckout.js
+							x-Make purchase - Track purchases or checkout flow completions (ex: Landing on "Thank You" or confirmation page)
+								fbq('track', 'Purchase', {value: '0.00', currency: 'NZD'});
+								Added to :	Nop.Web/Controllers/CheckoutController.cs
+											Nop.Web/Models/Checkout/CheckoutCompletedModel.cs
+											Nop.Web/Themes/TAF/Views/Checkout/Completed.cshtml
+							Lead - Track when someone expresses interest in your offering (ex: form submission, sign up for trial, landing on pricing page)
+								fbq('track', 'Lead');
+							x-Complete registration - Track when a registration form is completed (ex: complete subscription, sign up for a service)
+								fbq('track', 'CompleteRegistration');
+								Added to :	Nop.Web/Themes/TAF/Views/Customer/RegistrationResults.cshtml
+=WDV008	-	2016-Oct-11	-	Health Professional
+WDV009	-	2016-Nov-08	-	reCAPTCHA requested by Ed Connelly
+WDV010	-	2016-Nov-09	-	Send registration only after email validation
+WDV011	-	2017-Jan-23	-	Turn-off Pickup-In-Store
+WDV012	-	2017-Jun-20	-	Google Shopping Ads
+WDV013	-	2017-Jun-26	-	Strikeout Old Price on Product View
+WDV014	-	2017-Jul-04	-	move "bar-notification" to main body 
+WDV015	-	2017-Jul-06	-	Laybuy Plugin (Nop.Plugin.Payments.Laybuy)
+WDV016	-	2017-Jul-26	-	Laybuy - Include text "Or 6 payments from" with icon
+WDV017	-	2017-Jul-27	-	Remove Facebook Pixel Codes
+WDV018	-	2017-Jul-31	-	Phone Validation
+WDV019	-	2017-Aug-10	-	Auto Activate on Login (Disabled. Waiting for response)
+WDV020	-	2017-Sep-04	-	Add Crazy Egg Script
+WDV021	-	2017-Sep-05	-	Add Gravity Forms Plugin RESTful API (Not Completed)
+WDV022	-	2017-Oct-09	-	AfterPay Plugin
+WDV023	-	2017-Nov-14	-	Mobile CSS
+WDV024	-	2017-Nov-23	-	Mail Chimp Integration
+WDV025	-	2017-Nov-28	-	Afterpay mods
+WDV026	-	2018-Jan-25	-	Export Orders -> Add Product Name
+WDV027	-	2018-Jan-30	-	Afterpay - Additional Mods & Javasscript Live/Sandbox field
+WDV028	-	2018-Feb-05	-	Afterpay - Discount & Gift Card/Certificates
+WDV029	-	2018-Feb-12	-	Mark Customer as Inactive on POS Delete Customer
+WDV030	-	2018-Feb-13	-	Auto unsubscribe for emails (Carried from 2.40)
+WDV031	-	2018-Feb-15	-	Returns/Refunds
+WDV032	-	2018-Feb-15	-	MediaId for Payment Types
+WDV033	-	2018-Feb-16	-	Returns/Refunds
+WDV034	-	2018-Mar-16	-	Loyalty Points
+							("Admin.Customers.Customers.Fields.LoyaltyPoints")
+							("Admin.Customers.Customers.Fields.LoyaltyPoints.Hint")
+WDV035	-	2018-Apr-09	-	reCAPTCHA v2
+WDV036	-	2018-Apr-11	-	Temporarily remove POSAttribute Sizing Check on POSInterface
+WDV037	-	2018-Jun-11	-	NullCheck on PaymentMethod before access
+WDV038	-	2018-Jun-12	-	Force Paystation QuickLookup to TLSv1.2
+WDV039	-	2018-Jun-25	-	Null Check for order.PaymentMethodSystemName
+WDV040	-	2018-Jul-13	-	Cancel Order if Paystation returns 'Incomplete'
+WDV041	-	2018-Sep-19	-	disable Nivo-Slider Images if on Mobile Device
+WDV042	-	2018-Sep-19	-	add back FB Pixel Code
+WDV043	-	2018-Nov-26	-	Force CorpQueryPlugin to use TLSv1.2
+WDV044	-	2019-Feb-19	-	Additional Logging
+WDV045	-	2019-Feb-20	-	Remove GiftVoucherInterface Logger
+WDV046	-	2019-Mar-07	-	TempOnly -> Exclude Promos/Special Price from Discount Computation - Not implemented yet -- Commented out
+WDV047	-	2019-Mar-15	-	Handle Deleted Discount Codes
+
+

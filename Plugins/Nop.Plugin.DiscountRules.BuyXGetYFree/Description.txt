@@ -1,0 +1,8 @@
+﻿Group: Discount requirements
+FriendlyName: Buy X Get Y Free
+SystemName: DiscountRequirement.BuyXGetY
+Version: 1.0
+SupportedVersions: 3.60
+Author: WDValena
+DisplayOrder: 1
+FileName: Nop.Plugin.DiscountRules.BuyXGetY.dll

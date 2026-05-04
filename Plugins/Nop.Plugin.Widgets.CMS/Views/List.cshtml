@@ -1,0 +1,95 @@
+﻿@model PageListModel
+@using Nop.Plugin.Widgets.CMS.Models;
+@using Nop.Web.Framework;
+@using Nop.Core.Infrastructure;
+
+@{
+    Layout = "~/Administration/Views/Shared/_AdminLayout.cshtml";
+    var defaultGridPageSize = EngineContext.Current.Resolve<Nop.Core.Domain.Common.AdminAreaSettings>().DefaultGridPageSize;
+    var gridPageSizes = EngineContext.Current.Resolve<Nop.Core.Domain.Common.AdminAreaSettings>().GridPageSizes;
+ 
+    //page title
+    ViewBag.Title = T("Plugins.Widgets.CMS.Pages.Manage").Text;
+}
+@Html.AntiForgeryToken()
+<div style="text-align:center">
+    <a href="/Admin/Widget/ConfigureWidget?systemName=Widgets.CMS" class="plugin-button plugin-button-configure">Menu Setup</a>
+</div>
+<div class="section-header">
+    <div class="title">
+        <img src="@Url.Content("~/Administration/Content/images/ico-catalog.png")" alt="" />
+        @T("Plugins.Widgets.CMS.Pages.Manage")
+    </div>
+    <div class="options">
+        <a href="@Url.Action("Create")" class="k-button">@T("Admin.Common.AddNew")</a>
+    </div>
+</div>
+<p></p>
+<table class="adminContent">
+    <tr>
+        <td>
+            <div id="cms-grid"></div>
+            <script>
+                $(document).ready(function () {
+                    $("#cms-grid").kendoGrid({
+                        dataSource: {
+                            type: "json",
+                            transport: {
+                                read: {
+                                    url: "@Html.Raw(Url.Action("List", "WidgetsCMS"))",
+                                    type: "POST",
+                                    dataType: "json",
+                                    data: addAntiForgeryToken
+                                }
+                            },
+                            schema: {
+                                data: "Data",
+                                total: "Total",
+                                errors: "Errors"
+                            },
+                            error: function(e) {
+                                display_kendoui_grid_error(e);
+                                // Cancel the changes
+                                this.cancelChanges();
+                            },
+                            pageSize: @(defaultGridPageSize),
+                            serverPaging: true,
+                            serverFiltering: true,
+                            serverSorting: true
+                        },
+                        pageable: {
+                            refresh: true,
+                            pageSizes: [@(gridPageSizes)]
+                        },
+                        editable: {
+                            confirmation: false,
+                            mode: "inline"
+                        },
+                        scrollable: false,
+                        columns: [{
+                            field: "Name",
+                            title: "@T("Plugins.Widgets.CMS.Pages.Fields.Name")",
+                            width: 100
+                        }, {
+                            field: "DisplayOrder",
+                                title: "@T("Plugins.Widgets.CMS.Pages.Fields.DisplayOrder")",
+                            width: 100
+                            }, {
+                                field: "Published",
+                                title: "@T("Plugins.Widgets.CMS.Pages.Fields.Published")",
+                                width: 100,
+                                headerAttributes: { style: "text-align:center" },
+                                attributes: { style: "text-align:center" },
+                                template: '<img src="@Url.Content("~/Administration/Content/images/")active-#=Published#.gif" />'
+                            }, {
+                            field: "Id",
+                                title: "@T("Admin.Common.Edit")",
+                            width: 100,
+                            template: '<a href="@Url.Content("~/WidgetsCMS/Edit/")#=Id#">@T("Admin.Common.Edit")</a>'
+                        }]
+                    });
+                });
+            </script>
+        </td>
+    </tr>
+</table>

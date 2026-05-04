@@ -1,0 +1,13 @@
+﻿@model ProductDetailsModel.AddToCartModel
+@using Nop.Web.Models.Catalog;
+@using Nop.Core.Domain.Orders;
+
+<div class="add-to-wishlist">
+	<input style="width: 100px;"
+		   type="button" 
+		   id="add-to-wishlist-button-@Model.ProductId" 
+		   class="button-2 add-to-wishlist-button-black" 
+		   value="" 
+		   data-productid="@Model.ProductId" 
+		   onclick="AjaxCart.addproducttocart_details('@Url.RouteUrl("AddProductToCart-Details", new { productId = Model.ProductId, shoppingCartTypeId = (int)ShoppingCartType.Wishlist })', '#product-details-form');return false;" />
+</div>

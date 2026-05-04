@@ -1,0 +1,8 @@
+﻿Group: Widgets
+FriendlyName: Carousel
+SystemName: Widgets.Carousel
+Version: 1.00
+SupportedVersions: 3.60
+Author: hezy ziv
+DisplayOrder: 1
+FileName: Nop.Plugin.Widgets.Carousel.dll

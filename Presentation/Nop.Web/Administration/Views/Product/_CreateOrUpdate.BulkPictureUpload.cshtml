@@ -1,0 +1,110 @@
+﻿@model ProductModel
+@using Nop.Core;
+@using Nop.Web.Framework.UI;
+@{
+	//register CSS and JS
+	Html.AddCssFileParts(@Url.Content("~/Administration/Content/Uploadify/uploadify.css"));
+	Html.AddScriptParts(@Url.Content("~/Administration/Content/Uploadify/jquery.uploadify.js"));
+}
+
+<style>
+	#BulkUploadedPictures { overflow: auto; }
+	#BulkUploadedPictures .picture { float: left; margin: 5px; }
+</style>
+
+<div id="BulkUploadedPictures"></div>
+
+<div class="picture" id="PictureTemplate" style="display: none;">
+	<img />
+	<div>
+		<button type="button" class="t-button">Remove</button>
+	</div>
+</div>
+
+<p>Click upload to select your pictures. Hold the shift button when selecting pictures to select more than one at a time.</p>
+
+<p id="BulkUploadButton">Upload</p>
+
+<p>When you have selected all the pictures you wish to upload click the button below to add them to the product.</p>
+
+<p><button id="BulkAddButton" type="button" class="t-button">Add pictures to product</button></p>
+
+<script>
+	var sessId = '@Session.SessionID';
+	var authToken = '@(Request.Cookies[FormsAuthentication.FormsCookieName]==null ? string.Empty : Request.Cookies[FormsAuthentication.FormsCookieName].Value)';
+
+
+	$('#BulkAddButton').click(function ()
+	{
+		var pictureIds = $('#BulkUploadedPictures .picture').map(function ()
+		{
+			return $(this).data('picture-id');
+		}).get();
+
+		console.log(pictureIds);
+
+		if (pictureIds.length == 0)
+		{
+			alert('Please upload some pictures first');
+			return;
+		}
+
+		$.ajax(
+		{
+			cache: false,
+			type: 'POST',
+			url: '@(Url.Action("ProductPictureAddMulti", "Product"))',
+			data: 'productId=' + @Model.Id + '&pictures=' + pictureIds,
+			success: function (data)
+			{
+				location.reload();
+			},
+			error: function (xhr, ajaxOptions, thrownError)
+			{
+				alert('Failed to add product picture.');
+			}
+		});
+	});
+
+	$('#BulkUploadButton').uploadify(
+	{
+		swf: '@(Url.Content("~/Administration/Content/Uploadify/uploadify.swf"))',
+		uploader: '@Url.Action("BulkUpload", "Picture")',
+		formData: { 'authToken': authToken },
+		cancelImg: '@Url.Content("~/Administration/Content/Uploadify/img/uploadify-cancel.png")',
+		fileSizeLimit: '2MB',
+		fileTypeDesc: 'Image Files',
+		fileTypeExts: '*.jpeg; *.jpg; *.gif; *.png',
+		width: 300,
+		multi: true,
+		auto: true,
+		buttonText: 'Select files to upload',
+		'onUploadSuccess' : function(file, data, response)
+		{
+			var json = jQuery.parseJSON(data);
+			if (json.success)
+			{
+				var clone = $('#PictureTemplate').clone();
+				clone.removeAttr('id');
+				clone.data('picture-id', json.pictureId);
+				clone.find('img').attr('src', json.imageUrl);
+				clone.show();
+				clone.find('button').click(function ()
+				{
+					$(this).closest('.picture').remove();
+				});
+				$('#BulkUploadedPictures').append(clone);
+			}
+			else
+			{
+				alert(json.error);
+			}
+
+		},
+		onUploadError: function (file, errorCode, errorMsg, errorString)
+		{
+			alert(errorString + ':' + errorMsg);
+		}
+	});
+
+</script>

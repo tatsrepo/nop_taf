@@ -1,0 +1,25 @@
+﻿@model PageNavigationModel
+@using Nop.Plugin.Widgets.CMS.Models;
+@if (Model.CMSPages.Count > 0)
+{
+    <div class="block">
+        <div class="title">
+            <strong>@Model.BlockMenuTitle</strong>
+        </div>
+        <div class="listbox">
+            <ul class="list">
+                @foreach (var CMSpage in Model.CMSPages)
+                {
+                    <li><a href="@Url.RouteUrl("CMSPage", new { SeName = CMSpage.SeName })">@CMSpage.Name</a>
+                    </li>
+                }
+            </ul>
+            @if (Model.TotalPages > Model.CMSPages.Count)
+            {
+                <div class="view-all">
+                    <a href="@Url.RouteUrl("Plugin.Widgets.CMS.PagesList")">@T("Plugins.Widgets.CMS.Block.ViewAll")</a>
+                </div>
+            }
+        </div>
+    </div>
+}

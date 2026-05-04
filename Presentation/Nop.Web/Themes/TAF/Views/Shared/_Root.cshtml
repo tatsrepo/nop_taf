@@ -1,0 +1,34 @@
+﻿@{
+	Layout = "~/Views/Shared/_Root.Head.cshtml";
+}
+@Html.Widget("body_start_html_tag_after")
+@*@Html.Partial("_Notifications") WDV014*@
+@Html.Action("JavaScriptDisabledWarning", "Common")
+@Html.Partial("OldInternetExplorerWarning")
+
+<div class="master-wrapper-page">
+	@Html.Action("TopHeader", "Common")
+	@Html.Partial("Header")
+	<script type="text/javascript">
+		AjaxCart.init(false, '.header-links .cart-qty', '.header-links .wishlist-qty', '#flyout-cart');
+	</script>
+	<div class="header-menu">
+		@Html.Action("TopMenu", "Catalog")
+	</div>
+	@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageTopText" })
+	<div class="master-wrapper-content">
+		@Html.Widget("content_before")
+		@if (IsSectionDefined("Breadcrumb"))
+		{
+			@RenderSection("Breadcrumb")
+		}
+		<div class="master-column-wrapper">
+			@RenderBody()
+		</div>
+		@Html.Widget("content_after")
+		@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageFooter3Text" })
+	</div>
+</div>
+@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageFooter4Text" })
+@Html.Action("Footer", "Common")
+@Html.Widget("body_end_html_tag_before")

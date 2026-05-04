@@ -1,0 +1,140 @@
+﻿@model ProductReviewsModel
+@using Nop.Web.Models.Catalog;
+
+@{
+	var validationSummary = Html.ValidationSummary(true);
+}
+
+<style>
+	.form-fields {border: none !important;}
+	.inputs textarea {width: 100% !important;margin-left:-10px}
+	.write-product-review-button {height: 36px;  width: 200px; border: none; background-color: #ffca26; font-size: 16px; font-weight: bold; color: #ee2d3d; text-transform: uppercase; -moz-border-radius: 5px !important; -webkit-border-radius: 5px !important; border-radius: 5px !important; }
+</style>
+
+<div class="page product-reviews-page">
+	<div class="page-body">
+		@if (Model.Items.Count > 0)
+		{
+			<div class="product-review-list">
+				<h2>EXISTING REVIEWS</h2>
+				@foreach (var review in Model.Items)
+				{
+					int ratingPercent = review.Rating * 20;
+					<div class="product-review-item">
+						<div class="review-item-head">
+							<div class="review-title">
+								<strong>@review.Title</strong>
+							</div>
+							<div class="product-review-box">
+								<div class="rating">
+									<div style="width: @(ratingPercent)%"></div>
+								</div>
+							</div>
+						</div>
+						<div class="review-content">
+							<div class="review-text">
+								@Html.Raw(Nop.Core.Html.HtmlHelper.FormatText(review.ReviewText, false, true, false, false, false, false))
+							</div>
+							<div class="review-info">
+								<span class="user">
+									<label>@T("Reviews.From"):</label>
+									@if (review.AllowViewingProfiles)
+									{
+										<a href="@Url.RouteUrl("CustomerProfile", new { id = review.CustomerId })">@(review.CustomerName)</a>
+									}
+									else
+									{
+										@review.CustomerName
+									}
+								</span>
+								<span class="separator">|</span>
+								<span class="date">
+									<label>@T("Reviews.Date"):</label>
+									<span>@review.WrittenOnStr</span>
+								</span>
+							</div>
+							@Html.Partial("_ProductReviewHelpfulness", review.Helpfulness, new ViewDataDictionary())
+						</div>
+					</div>
+				}
+			</div>
+		}
+
+		@if (Model.AddProductReview.SuccessfullyAdded)
+		{
+			<div class="result">
+				@Model.AddProductReview.Result
+			</div>
+		}
+		else
+		{
+			<a name="WRITEAREVIEW"></a>
+			<div class="write-review" id="review-form">
+				<h2>WRITE YOUR OWN REVIEW</h2>
+				@using (Html.BeginForm())
+				{
+					<div class="review-rating">
+						<div class="row rating-options">
+							<div class="col-sm-1">
+							</div>
+							<div class="col-sm-2">
+								@Html.RadioButtonFor(model => model.AddProductReview.Rating, "1", new { id = "addproductrating_1" })&nbsp;&nbsp;
+								<div class="product-review-box">
+									<div class="rating">
+										<div style="width: 20%"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-sm-2">
+								@Html.RadioButtonFor(model => model.AddProductReview.Rating, "2", new { id = "addproductrating_2" })&nbsp;&nbsp;
+								<div class="product-review-box">
+									<div class="rating">
+										<div style="width: 40%"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-sm-2">
+								@Html.RadioButtonFor(model => model.AddProductReview.Rating, "3", new { id = "addproductrating_3" })&nbsp;&nbsp;
+								<div class="product-review-box">
+									<div class="rating">
+										<div style="width: 60%"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-sm-2">
+								@Html.RadioButtonFor(model => model.AddProductReview.Rating, "4", new { id = "addproductrating_4" })&nbsp;&nbsp;
+								<div class="product-review-box">
+									<div class="rating">
+										<div style="width: 80%"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-sm-2">
+								@Html.RadioButtonFor(model => model.AddProductReview.Rating, "5", new { id = "addproductrating_5" })&nbsp;&nbsp;
+								<div class="product-review-box">
+									<div class="rating">
+										<div style="width: 100%"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-sm-1">
+							</div>
+						</div>
+					</div>
+					<br />
+					<strong>Write your review</strong>
+					<div class="form-fields">
+						<div class="inputs" style="width:1160px;">
+							@Html.TextAreaFor(model => model.AddProductReview.ReviewText, Model.AddProductReview.CanCurrentCustomerLeaveReview ? (object)(new { @class = "review-text" }) : (object)(new { @class = "review-text", disabled = "disabled" }))
+							@Html.ValidationMessageFor(model => model.AddProductReview.ReviewText)
+						</div>
+					</div>
+					<div class="buttons" style="float:right;color: #888;">
+						Your review will appear after it has been approved.
+						<input type="submit" name="add-review" class="button-1 write-product-review-button" value="SUBMIT YOUR REVIEW" />
+					</div>
+				}
+			</div>
+		}
+	</div>
+</div>

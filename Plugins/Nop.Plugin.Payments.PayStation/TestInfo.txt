@@ -1,0 +1,106 @@
+﻿//?ms=T3093I1309122223M&ti=0024070557-01&am=1400&ec=0&em=Transaction+successful&cardno=498765XXXXXXX769&cardexp=1705
+//?ms=T3094I1309122227M&ti=0024070591-01&am=1400&ec=7&em=Payment+Server+System+Error&cardno=512345XXXXXXX346&cardexp=1301
+
+http://dotcom:8024/Plugins/PaymentPayStation/PaymentComplete?ms=T2195I1410090121M&ti=0032595395-01&am=100&ec=7&em=Payment+Server+System+Error&cardno=512345XXXXXXX346&cardexp=1405
+http://dotcom:8024/Plugins/PaymentPayStation/PaymentComplete?ms=T2I1509290012M&ti=0061328460-01&am=17900&ec=7&em=Payment+Server+System+Error&cardno=512345XXXXXXX346&cardexp=1701
+http://localhost:7725/Plugins/PaymentPayStation/PaymentComplete?ms=T3094I1309122227M&ti=0024070591-01&am=1400&ec=7&em=Payment+Server+System+Error&cardno=512345XXXXXXX346&cardexp=1301
+
+The confirmation url for the demo server is
+
+http://dotcom:8024/Plugins/PaymentPayStation/PaymentComplete
+
+Hi Tim, 
+
+I have set up a 3-Party temp account for your development work.
+
+For testing your Paystation ID = 610548 - this will change later 
+Your Gateway ID = CARDPAY (in capitals) - this may change later 
+
+Hosted colour scheme designer: http://www.paystation.co.nz/Hosted_Page_Colour_Scheme_Designer 
+
+You can do transactions against the test account using the following card numbers. 
+
+Mastercard
+Card number: 5123456789012346
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+Visa
+Card number: 4987654321098769
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+To return the appropriately mapped response you must append each purchase amount with a cents amount that correlates as below.
+The dollar amount is not relevant. 
+
+.00 - Approved (Response Code 0) 
+.51- Insufficient Funds (Response Code 5) 
+.57 - Invalid Transaction (Response Code 8) 
+.54 - Expired Card (Response Code 4) 
+.91 - Error communicating with Bank (Response Code 6) 
+
+So to test an approved Mastercard you would enter details as below; 
+
+card number=5123456789012346 
+expiry date=0517 (MMYY) 
+purchase amount=$1.00 
+
+And to test an insufficient funds Mastercard response you would enter details as below; 
+
+card number=5123456789012346 
+expiry date=0517 (MMYY) 
+purchase amount=$1.51 
+
+These numbers will work while using Temp Account 462 [temp_462] - Today Software - 610548 in test mode for all
+transaction types - online, direct, or batch. 
+
+Transactions have to be between $1.00 and $1,000.00.  We can alter these limits to anything you want - 
+just let me know via email and I will ensure that they are adjusted. 
+
+We will need a return url from you, eg: 
+Zencart: [site/shop url] /index.php 
+eg: http://www.paystation.co.nz/shop/index.php 
+
+Sample code and APIs can be found here : http://www.paystation.co.nz/Sample-Code
+
+We have tried to make the integration process as simple and painless as possible, but are aware that we can always improve.
+ If you have any questions or can offer ideas to make the process easier for others in the future, please don't hesitate to speak up. 
+
+====
+
+Testing based on card number
+
+Visa – approved
+Card number: 5555555555554444
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+Mastercard – insufficient funds
+Card number: 5105105105105100
+Expiry date: 0521 (MMYY) (or a future date)
+CSC/CVV: 100
+
+American Express – approved
+Card number: 378282246310005
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+American Express – insufficient funds
+Card number: 371449635398431
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+Diners – approved
+Card number: 30569309025904
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+Diners – insufficient funds
+Card number: 38520000023237
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100
+
+Q Card - Approved
+Card number: 6015310100000002
+Expiry date: 0521 (MMYY)
+CSC/CVV: 100

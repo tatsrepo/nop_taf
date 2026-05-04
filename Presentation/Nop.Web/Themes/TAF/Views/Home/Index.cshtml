@@ -1,0 +1,50 @@
+﻿@model HeaderLinksModel
+@using Nop.Web.Models.Common;
+@{Layout = "~/Views/Shared/_ColumnsOne.cshtml";}
+
+<div class="breadcrumb" style="margin:0 !important; padding:0 !important; ">
+	<ul>
+		@if (Model.CompareProductsEnabled && Model.CompareProductsItems > 0)
+		{
+			<li class="compare">
+				<a href="@Url.RouteUrl("CompareProducts")" class="ico-compare">
+					<span class="wishlist-label">VIEW COMPARED PRODUCTS</span>
+					@if (Model.CompareProductsItems > 0)
+				{
+						<span class="wishlist-label"> (@Model.CompareProductsItems)</span>
+				}
+				</a>
+			</li>
+		}
+
+		@if (Model.IsAuthenticated && Model.WishlistEnabled && Model.WishlistItems > 0)
+		{
+			<li class="wishlist">
+				<a href="@Url.RouteUrl("Wishlist")" class="ico-wishlist">
+					<span class="wishlist-label">VIEW WISHLIST</span>
+					@if (Model.WishlistItems > 0)
+				{
+						<span class="wishlist-label"> (@Model.WishlistItems)</span>
+				}
+				</a>
+			</li>
+		}
+	</ul>
+</div>
+
+<div class="page home-page">
+	<div class="page-body">
+		@Html.Widget("home_page_top")
+		@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageBeforeText" })
+		@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageText" })
+		@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageFooter1Text" })
+		@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageFooter2Text" })
+		@Html.Widget("home_page_before_categories")
+		@Html.Action("HomepageCategories", "Catalog")
+		@Html.Widget("home_page_before_products")
+		@Html.Widget("home_page_before_best_sellers")
+		@Html.Action("HomepageBestSellers", "Product")
+		@Html.Action("TopicBlock", "Topic", new { systemName = "HomePageAfterText" })
+		@Html.Widget("home_page_bottom")
+	</div>
+</div>

@@ -1,0 +1,167 @@
+﻿@{
+	Layout = "";
+}
+@model Nop.Plugin.Payments.Afterpay.Models.ConfigurationModel
+@using Nop.Web.Framework;
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<table class="adminContent">
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.TaskIdId):
+			</td>
+			<td class="adminData">
+				@Model.TaskIdId
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.CurrencyCode)
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.CurrencyCode)
+				@Html.ValidationMessageFor(model => model.CurrencyCode)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MerchantCode)
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MerchantCode)
+				@Html.ValidationMessageFor(model => model.MerchantCode)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.APIKey)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.APIKey, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.APIKey)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.APIEndPoint)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.APIEndPoint, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })<br />
+				Live    : https://api.afterpay.com/v1/
+				<br />
+				Sandbox : https://api-sandbox.afterpay.com/v1/
+				@Html.ValidationMessageFor(model => model.APIEndPoint)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.ConfirmUrl)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.ConfirmUrl, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.ConfirmUrl)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.CancelUrl)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.CancelUrl, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.CancelUrl)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.JSSource)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.JSSource, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })<br />
+				Live    : https://portal.afterpay.com/afterpay.js
+				<br />
+				Sandbox : https://portal-sandbox.afterpay.com/afterpay.js
+				@Html.ValidationMessageFor(model => model.JSSource)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.LearnMore)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.LearnMore, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.LearnMore)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.TandC)
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.TandC, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.TandC)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MinLimit)
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MinLimit)
+				@Html.ValidationMessageFor(model => model.MinLimit)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MaxLimit)
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MaxLimit)
+				@Html.ValidationMessageFor(model => model.MaxLimit)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.PurgeAfter) (Days):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.PurgeAfter)
+				0 = No Purge
+				@Html.ValidationMessageFor(model => model.PurgeAfter)
+			</td>
+		</tr>
+
+		@*WDV032*@
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MediaId):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MediaId)
+				@Html.ValidationMessageFor(model => model.MediaId)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle"></td>
+			<td class="adminData">
+				<br /><br />
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+
+	</table>
+}

@@ -1,0 +1,285 @@
+﻿@model CMSPageModel
+@using Nop.Plugin.Widgets.CMS.Models;
+@using Nop.Web.Framework;
+
+@Html.ValidationSummary(false)
+@Html.HiddenFor(model => model.Id)
+
+
+<div id="cms-edit">
+    <ul>
+        <li @Html.RenderSelectedTabIndex(0, GetSelectedTabIndex())>
+            @T("Plugins.Widgets.CMS.Pages.Info")
+        </li>
+        <li @Html.RenderSelectedTabIndex(1, GetSelectedTabIndex())>
+            @T("Plugins.Widgets.CMS.Pages.Properties")
+        </li>
+        <li @Html.RenderSelectedTabIndex(2, GetSelectedTabIndex())>
+            @T("Admin.Common.SEO")
+        </li>
+    </ul>
+    <div>
+        @TabInfo()
+    </div>
+    <div>
+        @TabProperties()
+    </div>
+    <div>
+        @TabSeo()
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#cms-edit").kendoTabStrip({
+            animation: {
+                open: {
+                    effects: "fadeIn"
+                }
+            },
+            select: tabstrip_on_tab_select
+        });
+    });
+</script>
+
+@helper TabInfo()
+    { 
+    @(Html.LocalizedEditor<CMSPageModel, PageLocalizedModel>("page-info-localized",
+                @<table class="adminContent">
+                    <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.Locales[item].Name):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(model => model.Locales[item].Name)
+                           @Html.ValidationMessageFor(model => model.Locales[item].Name)
+                       </td>
+                   </tr>
+                    <tr>
+                        <td class="adminTitle">
+                            @Html.NopLabelFor(model => model.Locales[item].htmlCode):
+                        </td>
+                        <td class="adminData">
+                            @Html.EditorFor(model => model.Locales[item].htmlCode, "RichEditor")
+                            @Html.ValidationMessageFor(model => model.Locales[item].htmlCode)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            @Html.HiddenFor(model => model.Locales[item].LanguageId)
+                        </td>
+                    </tr>
+                </table>
+                ,
+                @<table class="adminContent">
+                    <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.Name):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(x => x.Name)
+                           @Html.ValidationMessageFor(model => model.Name)
+                       </td>
+                   </tr>
+                    <tr>
+                        <td class="adminTitle">
+                            @Html.NopLabelFor(model => model.HtmlCode):
+                        </td>
+                        <td class="adminData">
+                            @Html.EditorFor(x => x.HtmlCode, "RichEditor")
+                            @Html.ValidationMessageFor(model => model.HtmlCode)
+                        </td>
+                    </tr>
+                </table>
+            ))
+}
+@helper TabProperties()
+    { 
+        <script type="text/javascript">
+    function toggleLayoutTextBox(layoutValu)
+    {
+        var tbox = document.getElementById('Layout');
+        if (tbox) {
+            tbox.value = layoutValu;
+        }
+   }
+</script>
+    <table class="adminContent">
+        <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.Layout):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(x => x.Layout)
+                @Html.ValidationMessageFor(model => model.Layout) 
+                
+            </td>
+            <td>
+                <b>@T("Plugins.Widgets.CMS.Pages.DefaultLayout"):</b>
+                <a herf="" onclick="toggleLayoutTextBox('')" style="cursor: pointer;">None</a> | 
+                <a herf="" onclick="toggleLayoutTextBox('~/Views/Shared/_ColumnsOne.cshtml')" style="cursor: pointer;">One column</a> | 
+                <a herf="" onclick="toggleLayoutTextBox('~/Views/Shared/_ColumnsTwo.cshtml')" style="cursor: pointer;">Two columns</a> | 
+                <a herf="" onclick="toggleLayoutTextBox('~/Views/Shared/_root.cshtml')" style="cursor: pointer;">Root</a>
+            </td>
+        </tr>
+        <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.Published):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(x => x.Published)
+                @Html.ValidationMessageFor(model => model.Published)
+            </td>
+        </tr>
+         <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.TopMenu):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(x => x.TopMenu)
+                @Html.ValidationMessageFor(model => model.TopMenu)
+            </td>
+        </tr>
+         <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.BlockMenu):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(x => x.BlockMenu)
+                @Html.ValidationMessageFor(model => model.BlockMenu)
+            </td>
+        </tr>
+        <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.DisplayOrder):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(model => model.DisplayOrder)
+                @Html.ValidationMessageFor(model => model.DisplayOrder)
+            </td>
+        </tr>
+         <tr>
+            <td class="adminTitle">
+                <h2>JavaScript ans CSS files</h2>
+            </td>
+        </tr>
+         <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.jsFileList):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(x => x.jsFileList)
+                @Html.ValidationMessageFor(model => model.jsFileList) 
+            </td>
+            <td rowspan="2">
+                 <ol>
+                     <li><b>Upload files to Plugins\Widgets.CMS\Content\</b></li>
+                     <li>Enter the file names separated by commas <b>WITHOUT THE EXTENSION (.css or .js)</b></li>
+                     <li><b>Example:</b> file1, file2, file3</li>
+                     <li>RTL support for css files: 
+                        <ul>
+                            <li>Upload both file - (style.css and style.rtl.css)</li>
+                            <li>make sure the RTL file has the same name with a .rtl before file extension (style.rtl.css)</li>
+                            <li>Include the file name <b>ONLY ONCE</b> in the css file list</li>
+                        </ul>
+                     </li>
+                 </ol>
+
+             </td>
+        </tr>
+        <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.cssFileList):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(x => x.cssFileList)
+                @Html.ValidationMessageFor(model => model.cssFileList) 
+            </td>
+        </tr>
+    </table>
+}
+@helper TabSeo()
+    {
+    @(Html.LocalizedEditor<CMSPageModel, PageLocalizedModel>("page-seo-localized",
+               @<table class="adminContent">
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.Locales[item].MetaKeywords):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(model => model.Locales[item].MetaKeywords)
+                           @Html.ValidationMessageFor(model => model.Locales[item].MetaKeywords)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.Locales[item].MetaDescription):
+                       </td>
+                       <td class="adminData">
+                           @Html.TextAreaFor(model => model.Locales[item].MetaDescription)
+                           @Html.ValidationMessageFor(model => model.Locales[item].MetaDescription)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.Locales[item].MetaTitle):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(model => model.Locales[item].MetaTitle)
+                           @Html.ValidationMessageFor(model => model.Locales[item].MetaTitle)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.Locales[item].SeName):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(model => model.Locales[item].SeName)
+                           @Html.ValidationMessageFor(model => model.Locales[item].SeName)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td colspan="2">
+                           @Html.HiddenFor(model => model.Locales[item].LanguageId)
+                       </td>
+                   </tr>
+               </table>
+               ,
+               @<table class="adminContent">
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.MetaKeywords):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(x => x.MetaKeywords)
+                           @Html.ValidationMessageFor(model => model.MetaKeywords)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.MetaDescription):
+                       </td>
+                       <td class="adminData">
+                           @Html.TextAreaFor(x => x.MetaDescription)
+                           @Html.ValidationMessageFor(model => model.MetaDescription)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.MetaTitle):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(x => x.MetaTitle)
+                           @Html.ValidationMessageFor(model => model.MetaTitle)
+                       </td>
+                   </tr>
+                   <tr>
+                       <td class="adminTitle">
+                           @Html.NopLabelFor(model => model.SeName):
+                       </td>
+                       <td class="adminData">
+                           @Html.EditorFor(x => x.SeName)
+                           @Html.ValidationMessageFor(model => model.SeName)
+                       </td>
+                   </tr>
+               </table>)) 
+}

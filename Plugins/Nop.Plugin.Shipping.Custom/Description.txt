@@ -1,0 +1,8 @@
+﻿Group: Shipping rate computation
+FriendlyName: Custom Shipping Rate (For Big Barrel)
+SystemName: Shipping.Custom
+Version: 1.0
+SupportedVersions: 3.60
+Author: Today Software
+DisplayOrder: 1
+FileName: Nop.Plugin.Shipping.Custom.dll

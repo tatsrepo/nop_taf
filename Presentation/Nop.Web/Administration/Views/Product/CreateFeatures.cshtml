@@ -1,0 +1,39 @@
+﻿@*WDV006*@
+@model FeatureTechnology
+@using Nop.Core.Domain.Catalog
+@{
+	//page title
+	ViewBag.Title = "Create Product Features";
+}
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<div class="section-header">
+		<div class="title">
+			Add Features - @Html.ActionLink("(Back)", "Edit/" + Model.ProductId)
+		</div>
+		<div class="options">
+			<input type="submit" name="save" class="k-button" value="@T("Admin.Common.Save")" />
+		</div>
+	</div>
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.Description):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.Description, "RichEditor")
+				@Html.ValidationMessageFor(model => model.Description)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.DisplayOrder):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.DisplayOrder)
+				@Html.ValidationMessageFor(model => model.DisplayOrder)
+			</td>
+		</tr>
+	</table>
+}

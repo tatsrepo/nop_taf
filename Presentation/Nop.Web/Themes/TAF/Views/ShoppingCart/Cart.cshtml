@@ -1,0 +1,27 @@
+﻿@model ShoppingCartModel
+@using Nop.Web.Models.Checkout
+@using Nop.Web.Models.ShoppingCart;
+@{
+    Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.ShoppingCart").Text);
+}
+@if (!Model.OnePageCheckoutEnabled)
+{
+    @Html.Action("CheckoutProgress", "Checkout", new {step = CheckoutProgressStep.Cart})
+}
+<div class="page shopping-cart-page">
+    <div class="page-title">
+        <h1>Shopping Cart</h1>
+    </div>
+	@Html.Action("TopicBlock", "Topic", new { systemName = "ShoppingCartContent" })
+
+	<div class="shipping-text">
+		<span onclick="javascript:OpenWindow('@Url.RouteUrl("TopicPopup", new { SystemName = "ShippingDeliveryReturns" })', 600, 500, true)">View our returns policy here.</span>
+	</div>
+	<br />
+	<div class="page-body">
+		@Html.Partial("OrderSummary", Model)
+	</div>
+</div>

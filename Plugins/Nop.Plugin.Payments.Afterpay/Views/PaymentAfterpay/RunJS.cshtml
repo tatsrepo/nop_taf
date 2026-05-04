@@ -1,0 +1,18 @@
+﻿@{
+
+	Layout = "";
+}
+@model Nop.Plugin.Payments.Afterpay.Models.TokenModel
+
+<script src='@ViewData["JScript"]' async></script>
+<script>
+	window.onload = function ()
+	{
+		AfterPay.init();
+		//AfterPay.display({ token: YOUR_TOKEN });
+		AfterPay.redirect(
+			{
+				token: "@Model.token"
+			});
+	};
+</script>

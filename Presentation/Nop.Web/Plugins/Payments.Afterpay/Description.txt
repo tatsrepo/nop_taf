@@ -1,0 +1,9 @@
+﻿Group: Payment methods
+FriendlyName: Afterpay
+SystemName: Payments.Afterpay
+Version: 1.0
+SupportedVersions: 3.60
+Author: Today Software, Ltd. (WDV)
+DisplayOrder: 1
+FileName: Nop.Plugin.Payments.Afterpay.dll
+Description: Pay with Afterpay

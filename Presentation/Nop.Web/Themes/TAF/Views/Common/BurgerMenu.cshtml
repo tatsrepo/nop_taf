@@ -1,0 +1,129 @@
+﻿@model BurgerMenuModel
+@using Nop.Web.Themes.TAF.Model.Common;
+@using Nop.Web.Models.Catalog;
+
+@helper categoryNumberOfProductsHasValue(CategorySimpleModel category)
+{
+	if (category.NumberOfProducts.HasValue)
+	{
+		<text> </text>@T("Categories.TotalProducts", category.NumberOfProducts.Value)
+	}
+}
+
+@helper RenderCategoryLine(CategorySimpleModel category, int level, bool responsiveMobileMenu)
+{
+	<li>
+		@{
+			var subCategories = responsiveMobileMenu ? category.SubCategories : category.SubCategories.Where(x => x.IncludeInTopMenu).ToList();
+		}
+		@if (subCategories.Count > 0)
+		{
+			<a class="sb-toggle-submenu" href="#">@category.Name
+				@categoryNumberOfProductsHasValue(category)
+				<span class="sb-caret"></span>
+			</a>
+		}
+		else
+		{
+			<a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">
+				@category.Name
+				@categoryNumberOfProductsHasValue(category)
+			</a>
+		}
+		@{
+			//subcategories
+			if (subCategories.Count > 0)
+			{
+				<ul class="sb-submenu">
+					@foreach (var subCategory in subCategories)
+					{
+						@RenderCategoryLine(subCategory, level + 1, responsiveMobileMenu)
+					}
+				</ul>
+			}
+		}
+	</li>
+}
+
+<ul class="sb-menu">
+	@if (Model.headerLinksModel.DisplayAdminLink)
+	{
+		<li><a href="@Url.Content("~/admin")" class="administration">ADMIN</a></li>
+	}
+@*WDV008*@
+@*
+	@if (Model.headerLinksModel.IsHealthPro)
+	{
+		<li><a href="@Url.Content("~/healthpro")" class="administration">HEALTH PRO</a></li>
+	}
+*@
+	<li><a href="/">HOME</a></li>
+	<li>
+		<a class="sb-toggle-submenu" href="#">CATEGORY<span class="sb-caret"></span></a>
+		<ul class="sb-submenu">
+			@{
+				var rootCategories = Model.topMenuModel.Categories.Where(x => x.IncludeInTopMenu).ToList();
+			}
+			@foreach (var category in rootCategories)
+			{
+				@RenderCategoryLine(category, 0, false)
+			}
+			@foreach (var topic in Model.topMenuModel.Topics)
+			{
+				try
+				{
+					<li><a href="@Url.RouteUrl(" topic", new { sename = topic.SeName })">@topic.Name</a></li>
+				}
+				catch
+				{ }
+			}
+		</ul>
+	</li>
+
+	@if (Model.headerLinksModel.IsAuthenticated)
+	{
+		<li><a href="@Url.RouteUrl("CustomerInfo")" class="ico-account">@Model.headerLinksModel.CustomerEmailUsername</a></li>
+		<li><a href="@Url.RouteUrl("Logout")" class="ico-logout">LOGOUT</a></li>
+
+		if (Model.headerLinksModel.AllowPrivateMessages)
+		{
+			<li>
+				<a href="@Url.RouteUrl("PrivateMessages", new { tab = "" })" class="ico-inbox">
+					<span class="inbox-label">@T("PrivateMessages.Inbox")</span>
+					<span class="inbox-unread">@Model.headerLinksModel.UnreadPrivateMessages</span>
+				</a>
+			</li>
+		}
+	}
+	else
+	{
+		<li><a href="@Url.RouteUrl("Register")" class="ico-register">JOIN CLUBFIT</a></li>
+		<li><a href="@Url.RouteUrl("Login")" class="ico-login">LOGIN</a></li>
+	}
+
+	@if (Model.headerLinksModel.ShoppingCartEnabled)
+	{
+		<li>
+			<a href="@Url.RouteUrl("ShoppingCart")">
+				<span class="cart-label">CART</span>
+				<span class="cart-qty">@T("ShoppingCart.HeaderQuantity", Model.headerLinksModel.ShoppingCartItems)</span>
+			</a>
+		</li>
+	}
+	@if (Model.headerLinksModel.WishlistEnabled)
+	{
+		<li>
+			<a href="@Url.RouteUrl("Wishlist")" class="ico-wishlist">
+				<span class="wishlist-label">WISHLIST</span>
+				<span class="wishlist-qty">@T("Wishlist.HeaderQuantity", Model.headerLinksModel.WishlistItems)</span>
+			</a>
+		</li>
+	}
+
+	<li><a href="/contact-us">CONTACT US</a></li>
+	<li><a href="/customer-service">CUSTOMER SERVICE</a></li>
+	<li><a href="/aboutclubfit">ABOUT US</a></li>
+	<li><a href="perfect-fit">PERFECT FIT</a></li>
+	<li><a href="run-zone">RUN ZONE</a></li>
+	<li><a href="allshops">FIND A STORE</a></li>
+</ul>

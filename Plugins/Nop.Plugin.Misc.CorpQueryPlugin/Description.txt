@@ -1,0 +1,8 @@
+﻿Group: Misc
+FriendlyName: Corp Query Plugin
+SystemName: Misc.CorpQueryPlugin
+Version: 1.0
+SupportedVersions: 3.60
+Author: Today Software Pty. Ltd.
+DisplayOrder: 1
+FileName: Nop.Plugin.Misc.CorpQueryPlugin.dll

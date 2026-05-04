@@ -1,0 +1,183 @@
+﻿@model ProductDetailsModel
+@using Nop.Web.Models.Catalog;
+
+<style>
+	.tabs h2 { margin: 5px 0 5px 10px !important; padding: 0 !important; }
+	.tabs li { list-style: none; display: inline; }
+	.tabs a { padding: 5px 10px; display: inline-block; background: #e7e7e7; color: #dfdfdf; text-decoration: none; width: 300px; }
+	.tabs a.active { border: none; background: #dfdfdf; color: #000; }
+	/*#tab1, #tab2 { border-top: solid; border-color: #dfdfdf; width: 602px; margin-top: -10px; }*/
+</style>
+
+<div style="margin: 0 20px">
+	<div class="row">
+		<div class="col-sm-5 front_page">
+			<div class="row" style="padding-right:20px; border-bottom: 4px solid #ddd;padding-bottom:20px;">
+				<h2><span style="color:#ee2d3d;">SUITABLE FOR :</span></h2>
+				<span style="line-height: 21px;">
+					@Model.AdminComment
+				</span>
+			</div>
+			
+			<div class="row" style="padding-right:20px;">
+				<h2><span style="color:#ee2d3d;">RECOMMENDED ARCH TYPE:</span></h2>
+				@{
+					var archAttr = Model.ProductSpecifications.SingleOrDefault(a => a.SpecificationAttributeName == "Arch Type");
+
+					string hArc = "high-arch-n";
+					string aArc = "average-arch-n";
+					string lArc = "low-arch-n";
+					string nArc = "no-arch-n";
+
+					if (archAttr != null)
+					{
+						if (archAttr.ValueRaw == "High")
+						{
+							hArc = "high-arch-y";
+						}
+						else if (archAttr.ValueRaw == "Average")
+						{
+							aArc = "average-arch-y";
+						}
+						else if (archAttr.ValueRaw == "Low")
+						{
+							lArc = "low-arch-y";
+						}
+						else if (archAttr.ValueRaw == "None")
+						{
+							nArc = "no-arch-y";
+						}
+					}
+				}
+				<div class="rec-arch">
+					<div class="@hArc"></div>
+					<div class="@aArc"></div>
+					<div class="@lArc"></div>
+					<div class="@nArc"></div>
+				</div>
+			</div>
+			<div class="row" style="padding-right:20px;">
+				@if (Model.VideoReviewSw)
+				{
+				<h2 style="color:#ee2d3d;">WATCH OUR REVIEW</h2>
+				<embed src="http://www.youtube.com/v/@Model.VideoReviewUrl"
+					   type="application/x-shockwave-flash"
+					   width="475"
+					   height="308"
+					   allowscriptaccess="always"
+					   allowfullscreen="true"
+					   wmode="opaque" />
+				<br /><br />
+				}
+			</div>
+		</div>
+		<div class="col-sm-7" style="border-left: 4px solid #ddd;">
+			<h2 style="width:100%; text-align:center;">
+				<span style="color:#ee2d3d;">FEATURES &amp; TECHNOLOGY </span>
+			</h2>
+			<div id="tab1">
+				@foreach (var f in Model.ProductFeatures)
+				{
+					string fhd = "";
+					string Fimg = "";
+					if (f.DisplayOrder == 1)
+					{
+						fhd = "UPPER";
+						Fimg = "/Themes/TAF/content/images/dummyShoe-1.png";
+					}
+					if (f.DisplayOrder == 2)
+					{
+						fhd = "INTERIOR";
+						Fimg = "/Themes/TAF/content/images/dummyShoe-2.png";
+					}
+					if (f.DisplayOrder == 3)
+					{
+						fhd = "MIDSOLE";
+						Fimg = "/Themes/TAF/content/images/dummyShoe-3.png";
+					}
+					if (f.DisplayOrder == 4)
+					{
+						fhd = "OUTSOLE";
+						Fimg = "/Themes/TAF/content/images/dummyShoe-4.png";
+					}
+					<br /><br />
+					<div class="row">
+						<div class="col-sm-3">
+							<img alt="" src="@Fimg">
+						</div>
+						<div class="col-sm-8" style="line-height: 21px; padding-left: 20px; !important;">
+							<strong>@fhd</strong>
+							<br />@Html.Raw(f.Description)
+						</div>
+					</div>
+				}
+				<br /><br /><br /><br /><br />
+			</div>
+			@*<div id="tab2">
+				@foreach (var t in Model.ProductTechnology)
+				{
+					<br />
+					<div class="row">
+						<div class="col-sm-2">
+							@if (t.TPictureModel != null)
+							{
+								<img src="@t.TPictureModel.ImageUrl" title="" alt="" />
+							}
+						</div>
+						<div class="col-sm-10" style="line-height: 21px;">
+							@Html.Raw(t.Description)
+						</div>
+					</div>
+				}
+			</div>*@
+			<script type="text/javascript">
+				$(document).ready(function ($)
+				{
+					$('ul.tabs').each(function ()
+					{
+						// For each set of tabs, we want to keep track of
+						// which tab is active and it's associated content
+						var $active, $content, $links = $(this).find('a');
+
+						// If the location.hash matches one of the links, use that as the active tab.
+						// If no match is found, use the first link as the initial active tab.
+						$active = $($links.filter('[href="' + location.hash + '"]')[0] || $links[0]);
+						$active.addClass('active');
+
+						$content = $($active[0].hash);
+
+						// Hide the remaining content
+						$links.not($active).each(function ()
+						{
+							$(this.hash).hide();
+						});
+
+						// Bind the click event handler
+						$(this).on('click', 'a', function (e)
+						{
+							// Make the old tab inactive.
+							$active.removeClass('active');
+							$content.hide();
+
+							// Update the variables with the new link and content
+							$active = $(this);
+							$content = $(this.hash);
+
+							// Make the tab active.
+							$active.addClass('active');
+							$content.show();
+
+							// Prevent the anchor's default click action
+							e.preventDefault();
+						});
+					});
+				})
+			</script>
+		</div>
+	</div>
+</div>
+@if (Model.ProductReviewOverview.AllowCustomerReviews && Model.Breadcrumb.HeaderLinks.IsAuthenticated)
+{
+	//@Html.Action("ProductReviews", "Product", new { productId = Model.Id });
+	@Html.Partial("ProductReviews", Model.ProductReviewsModel)
+}

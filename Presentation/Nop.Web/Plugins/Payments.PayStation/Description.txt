@@ -1,0 +1,8 @@
+﻿Group: Payment methods
+FriendlyName: Credit Card (PayStation)
+SystemName: Payments.PayStation
+Version: 1.0
+SupportedVersions: 3.60
+Author: Today Software Pty. Ltd.
+DisplayOrder: 1
+FileName: Nop.Plugin.Payments.PayStation.dll

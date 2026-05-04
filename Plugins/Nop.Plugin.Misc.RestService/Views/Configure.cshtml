@@ -1,0 +1,49 @@
+﻿@{
+	Layout = "";
+}
+@model Nop.Plugin.Misc.RestService.Models.ConfigureModel
+@using Nop.Web.Framework;
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.APIKey):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.APIKey)
+				<input type="button" class="generate-hash" style="width:100px; margin-left:10px;" value="Generate Key" />
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+	</table>
+
+	<script type="text/javascript">
+		$(document).ready(function ()
+		{
+			var guid = (function ()
+			{
+				function s4()
+				{
+					return Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
+				}
+				return function ()
+				{
+					return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
+				};
+			})();
+
+			$('.generate-hash').click(function (e)
+			{
+				e.preventDefault();
+				$('#APIKey').val(guid());
+			});
+		});
+	</script>
+}

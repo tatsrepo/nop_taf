@@ -1,0 +1,23 @@
+﻿@model CarouselModel
+@using Nop.Plugin.Widgets.Carousel.Models;
+@using Nop.Web.Framework;
+@{
+    Layout = "~/Administration/Views/Shared/_AdminLayout.cshtml";
+    //page title
+    ViewBag.Title = T("Plugins.Widgets.Carousel.AddNew").Text;
+}
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "carousel-form" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="section-header">
+        <div class="title">
+            <img src="@Url.Content("~/Administration/Content/images/ico-catalog.png")" alt="" />
+            @T("Plugins.Widgets.Carousel.AddNew") @Html.ActionLink("(" + T("Plugins.Widgets.Carousel.BackToList") + ")", "List")
+        </div>
+        <div class="options">
+            <input type="submit" name="save" class="k-button" value="@T("Admin.Common.Save")" />
+            <input type="submit" name="save-continue" class="k-button" value="@T("Admin.Common.SaveContinue")" />
+        </div>
+    </div>
+    @Html.Partial("~/Plugins/Widgets.Carousel/Views/_CreateOrUpdate.cshtml", Model)
+}

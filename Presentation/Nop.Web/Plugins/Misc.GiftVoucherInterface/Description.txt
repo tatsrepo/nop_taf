@@ -1,0 +1,8 @@
+﻿Group: Misc
+FriendlyName: Gift Voucher Interface
+SystemName: Misc.GiftVoucherInterface
+Version: 1.3
+SupportedVersions: 3.60
+Author: Today Software Pty. Ltd.
+DisplayOrder: 1
+FileName: Nop.Plugin.Misc.GiftVoucherInterface.dll

@@ -1,0 +1,35 @@
+﻿@{Layout = "_AdminLayout.cshtml";}
+@model Nop.Plugin.Misc.CorpQueryPlugin.Models.SettingsModel
+@using Nop.Web.Framework;
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<a href="/Plugin/ConfigureMiscPlugin?systemName=Misc.CorpQueryPlugin">Back</a>
+	<p><b>Gift voucher test:</b></p>
+	<p>Enter a voucher number to test</p>
+	<p>Number:<input id="vouchernum" type="text" value="000020000051" /></p>
+	<p>Type:<input id="vouchertype" type="text" value="-1" /></p>
+	<p><button id="testbtn" type="button" name="save" class="t-button">Test</button></p>
+	<div id="result"></div>
+
+	<script>
+		$('#testbtn').click(function ()
+		{
+			$('#result').text('Querying...');
+			$.ajax(
+			{
+				url: '/Plugins/CorpQueryPlugin/TestVoucher',
+				type: "post",
+				data:
+				{
+					VoucherNumber: $("#vouchernum").val(),
+					VoucherType: $("#vouchertype").val(),
+				},
+				success: function (data)
+				{
+					$('#result').text(JSON.stringify(data));
+				}
+			});
+		});
+	</script>
+}

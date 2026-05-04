@@ -1,0 +1,59 @@
+﻿@{
+	Layout = "";
+}
+@model Nop.Plugin.Payments.Afterpay.Models.InstallmentModel
+<p>
+	<a href="@Model.LearnMore" target="_blank">
+		<img src='@Url.Content("~/Plugins/Payments.Afterpay/Content/Images/Afterpay.gif")' />
+		<span>Learn More</span>
+	</a>
+	<br />
+	<a id="modalTC" onclick="javascript:OpenWindow('@Model.TandC', 450, 500, true)">
+		<span>Terms</span>
+	</a>
+</p>
+
+<table style="display:inline">
+	<tr>
+		<td style="text-align: left; width: 200px !important;">
+			<span style="color: darkgray">F&nbsp;i&nbsp;r&nbsp;s&nbsp;t&nbsp;&nbsp;&nbsp;P&nbsp;a&nbsp;y&nbsp;m&nbsp;e&nbsp;n&nbsp;t</span>
+			<br />
+			@Model.Id1
+		</td>
+		<td style="width: 100px !important;">
+			$ @Model.Inst1 NZ
+		</td>
+	</tr>
+	<tr>
+		<td style="text-align: left; width: 200px !important;">
+			<span style="color: darkgray">S&nbsp;e&nbsp;c&nbsp;o&nbsp;n&nbsp;d&nbsp;&nbsp;&nbsp;P&nbsp;a&nbsp;y&nbsp;m&nbsp;e&nbsp;n&nbsp;t</span>
+			<br />
+			@Model.Id2
+		</td>
+		<td style="width: 100px !important;">
+			$ @Model.Inst2 NZ
+		</td>
+	</tr>
+	<tr>
+		<td style="text-align: left; width: 200px !important;">
+			<span style="color: darkgray">T&nbsp;h&nbsp;i&nbsp;r&nbsp;d&nbsp;&nbsp;&nbsp;P&nbsp;a&nbsp;y&nbsp;m&nbsp;e&nbsp;n&nbsp;t</span>
+			<br />
+			@Model.Id3
+		</td>
+		<td style="width: 100px !important;">
+			$ @Model.Inst3 NZ
+		</td>
+	</tr>
+	<tr>
+		<td style="text-align: left; width: 200px !important;">
+			<span style="color: darkgray">F&nbsp;i&nbsp;n&nbsp;a&nbsp;l&nbsp;&nbsp;&nbsp;P&nbsp;a&nbsp;y&nbsp;m&nbsp;e&nbsp;n&nbsp;t</span>
+			<br />
+			@Model.Id4
+		</td>
+		<td style="width: 100px !important;">
+			$ @Model.Inst4 NZ
+		</td>
+	</tr>
+
+</table>
+<p>@T("Plugins.Payments.Afterpay.RedirectMessage")</p>

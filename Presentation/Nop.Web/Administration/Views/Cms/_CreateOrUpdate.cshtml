@@ -1,0 +1,124 @@
+﻿@model CmsPagesModel
+@Html.ValidationSummary(false)
+@Html.HiddenFor(model => model.Id)
+<div id="topic-edit">
+	<ul>
+		<li @Html.RenderSelectedTabIndex(0, GetSelectedTabIndex())>
+			@T("Admin.ContentManagement.Topics.Info")
+		</li>
+		<li @Html.RenderSelectedTabIndex(1, GetSelectedTabIndex())>
+			@T("Admin.Common.SEO")
+		</li>
+	</ul>
+	<div>
+		@TabInfo()
+	</div>
+	<div>
+		@TabSeo()
+	</div>
+</div>
+<script>
+	$(document).ready(function ()
+	{
+		$("#topic-edit").kendoTabStrip(
+		{
+			animation:
+			{
+				open:
+				{
+					effects: "fadeIn"
+				}
+			},
+			select: tabstrip_on_tab_select
+		});
+	});
+</script>
+
+@{
+	//custom tabs
+	var eventMessage = new AdminTabStripCreated(this.Html, "topic-edit");
+	EngineContext.Current.Resolve<IEventPublisher>().Publish(eventMessage);
+	foreach (var eventBlock in eventMessage.BlocksToRender)
+	{
+		@eventBlock
+	}
+}
+
+@*save selected tab index*@
+<input type="hidden" id="selected-tab-index" name="selected-tab-index" value="@(GetSelectedTabIndex())">
+
+@helper TabInfo()
+{
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.Title):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.Title)
+				@Html.ValidationMessageFor(model => model.Title)
+			</td>
+		</tr>
+
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.DisplayOrder):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(x => x.DisplayOrder)
+				@Html.ValidationMessageFor(model => model.DisplayOrder)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.TopicTemplateId):
+			</td>
+			<td class="adminData">
+				@Html.DropDownListFor(model => model.TopicTemplateId, Model.AvailableCMSTemplates)
+				@Html.ValidationMessageFor(model => model.TopicTemplateId)
+			</td>
+		</tr>
+	</table>
+}
+@helper TabSeo()
+{
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MetaKeywords):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(x => x.MetaKeywords)
+				@Html.ValidationMessageFor(model => model.MetaKeywords)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MetaDescription):
+			</td>
+			<td class="adminData">
+				@Html.TextAreaFor(x => x.MetaDescription)
+				@Html.ValidationMessageFor(model => model.MetaDescription)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MetaTitle):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(x => x.MetaTitle)
+				@Html.ValidationMessageFor(model => model.MetaTitle)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.SeName):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(x => x.SeName)
+				@Html.ValidationMessageFor(model => model.SeName)
+			</td>
+		</tr>
+	</table>
+}

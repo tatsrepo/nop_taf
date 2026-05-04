@@ -1,0 +1,8 @@
+﻿Group: Misc
+FriendlyName: POSperfect Interface
+SystemName: Misc.PosInterface
+Version: 2.0
+SupportedVersions: 3.60
+Author: Today Software Pty. Ltd.
+DisplayOrder: 1
+FileName: Nop.Plugin.Misc.PosInterface.dll

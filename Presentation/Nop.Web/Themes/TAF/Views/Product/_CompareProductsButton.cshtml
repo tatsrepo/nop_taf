@@ -1,0 +1,9 @@
+﻿@model ProductDetailsModel
+@using Nop.Web.Models.Catalog;
+@{
+    var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
+}
+
+<div class="compare-products" >
+	<input style="width: 100px; margin-left: 20px;" type="button" value="" class="button-2 add-to-compare-list-button-black" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;" />
+</div>

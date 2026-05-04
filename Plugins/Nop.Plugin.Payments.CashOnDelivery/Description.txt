@@ -1,0 +1,8 @@
+﻿Group: Payment methods
+FriendlyName: Direct Credit - Bank Transfer
+SystemName: Payments.CashOnDelivery
+Version: 1.06
+SupportedVersions: 3.60
+Author: nopCommerce team (TSL)
+DisplayOrder: 1
+FileName: Nop.Plugin.Payments.CashOnDelivery.dll

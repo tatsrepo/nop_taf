@@ -1,0 +1,75 @@
+﻿@model CarouselListModel
+@using Nop.Plugin.Widgets.Carousel.Models;
+@using Nop.Core;
+@using Nop.Core.Infrastructure;
+@using Nop.Web.Framework.UI;
+
+@{
+	var supportRtl = EngineContext.Current.Resolve<IWorkContext>().WorkingLanguage.Rtl;
+	Html.AddScriptParts("~/Plugins/Widgets.Carousel/Content/responsiveCarousel.js");
+	Html.AddCssFileParts("~/Plugins/Widgets.Carousel/Content/responsiveCarousel.css");
+}
+
+@if (Model.AvailableCarousels.Count > 0)
+{
+	<div class="product-grid" @(supportRtl ? Html.Raw("style=\"direction:ltr;\"") : null)>
+		@foreach (var carousel in Model.AvailableCarousels)
+		{
+			<script type="text/javascript">
+				$(document).ready(function ($)
+				{
+					$('@(".carousel" + carousel.Id)').carousel(
+					{
+						visible: @carousel.NumberOfItems,
+						itemMinWidth: @carousel.ItemMinWidth,
+						itemMargin: @carousel.ItemMargin,
+						autoRotate: ('@carousel.IsAutoRotate'=='True')? @carousel.AutoRotate :undefined,
+					});
+					$('.crsl-items').on('initCarousel', function (event, defaults, obj)
+					{
+						// Hide controls
+						$('.carousel-hidden-nev').find('.previous, .next').css({ opacity: 0 });
+						// Show controls on gallery hover
+						// #gallery-07 wraps .crsl-items and .crls-nav
+						// .stop() prevent queue
+						$('.carousel-hidden-nev').hover(function ()
+						{
+							$(this).find('.previous').css({ left: 0 }).stop(true, true).animate({ left: '20px', opacity: 1 });
+							$(this).find('.next').css({ right: 0 }).stop(true, true).animate({ right: '20px', opacity: 1 });
+						}, function ()
+						{
+							$(this).find('.previous').animate({ left: 0, opacity: 0 });
+							$(this).find('.next').animate({ right: 0, opacity: 0 });
+						});
+					});
+				});
+			</script>
+			<div @(carousel.isHiddenNav ? Html.Raw("class=\"carousel-hidden-nev\"") : null)>
+				<div id="@("carouselNav" + carousel.Id)" class="crsl-nav">
+					<span style="float:left;font-family:DINOTBold,Arial,Helvetica,sans-serif;font-size: 22px;">FEATURED SHOES</span>
+					<a data-toggle="tooltip" title="next" href="#" class="next chevron-right" @(carousel.isHiddenNav ? Html.Raw("style=\"opacity: 1; right: 20px;\"") : null)></a>
+					<a data-toggle="tooltip" title="prev" href="#" class="previous chevron-left" @(carousel.isHiddenNav ? Html.Raw("style=\"opacity: 1; left: 20px;\"") : null)></a>
+				</div>
+				<div class="@("carousel" + carousel.Id) crsl-items" data-navigation="@("carouselNav" + carousel.Id)" style="width: 100%;">
+					<div class="crsl-wrap">
+						@foreach (var product in carousel.Products)
+						{
+							<section class="crsl-item" @(supportRtl ? Html.Raw("style=\"direction:rtl;\"") : null)>
+								<div class="item-box carousel-custom-class">
+									@if (carousel.CustomProductBox)
+									{
+										@Html.Partial("~/Plugins/Widgets.Carousel/Views/_ProductBox.cshtml", product)
+									}
+									else
+									{
+										<div style="min-width:@(carousel.ItemMinWidth)px">@Html.Partial("_ProductBox", product)</div>
+									}
+								</div>
+							</section>
+						}
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+}

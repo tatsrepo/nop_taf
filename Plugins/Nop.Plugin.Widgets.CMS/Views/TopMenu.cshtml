@@ -1,0 +1,18 @@
+﻿@model PageNavigationModel
+@using Nop.Plugin.Widgets.CMS.Models;
+
+@if (Model.CMSPages.Count > 0)
+{
+    <li>
+        <a href="@Url.RouteUrl("Plugin.Widgets.CMS.PagesList")">@Model.MegaMenuTitle</a>
+        <div class="top-menu-triangle"></div>
+        <ul class="sublist firstLevel">
+            @foreach (var CMSpage in Model.CMSPages)
+            {
+                <li>
+                    <a href="@Url.RouteUrl("CMSPage", new {SeName = CMSpage.SeName })">@CMSpage.Name</a>
+                </li>
+            }
+        </ul>
+    </li>
+}

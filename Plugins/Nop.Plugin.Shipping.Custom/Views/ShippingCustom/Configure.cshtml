@@ -1,0 +1,44 @@
+﻿@{
+	Layout = "";
+}
+@model Nop.Plugin.Shipping.Custom.Models.SettingsModel
+@using Nop.Web.Framework;
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.Name):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.Name)
+				@Html.ValidationMessageFor(model => model.Name)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.Description):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.Description)
+				@Html.ValidationMessageFor(model => model.Description)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.EligibleCities):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.EligibleCities)
+				@Html.ValidationMessageFor(model => model.EligibleCities)
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+	</table>
+}

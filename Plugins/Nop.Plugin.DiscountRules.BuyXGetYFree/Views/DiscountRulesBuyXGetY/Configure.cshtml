@@ -1,0 +1,74 @@
+﻿@{Layout = "";}
+@model Nop.Plugin.DiscountRules.BuyXGetY.Models.RequirementModel
+@using Nop.Web.Framework;
+
+<script type="text/javascript">
+	$(document).ready(function ()
+	{
+		$('#saveBuyXGetYRequirement@(Model.RequirementId)').click(function ()
+		{
+            var buyQuantity = $("#@Html.FieldIdFor(model => model.BuyQuantity)").val();
+            var getQuantity = $("#@Html.FieldIdFor(model => model.GetQuantity)").val();
+
+			var discountId = @Model.DiscountId;
+			var requirementId = @Model.RequirementId;
+
+			postData = {
+				"discountId": discountId,
+				"discountRequirementId": requirementId,
+				"buyQuantity": buyQuantity,
+				"getQuantity": getQuantity
+			};
+
+			addAntiForgeryToken(postData);
+			$.ajax(
+			{
+                cache:false,
+                type: "POST",
+                url: "@(Url.Action("Configure", "DiscountRulesBuyXGetY"))",
+				data: postData,
+				success: function (data)
+				{
+                    $('#pnl-save-requirement-result@(Model.RequirementId)').fadeIn("slow").delay(1000).fadeOut("slow");
+                    //notify parent if it's a new requirement
+                    @if (Model.RequirementId == 0)
+                    {
+                        <text>$("#discountRequirementContainer").trigger('nopnewdiscountruleadded', [data.NewRequirementId]);</text>
+                    }
+                },
+				error: function (xhr, ajaxOptions, thrownError)
+				{
+					alert('@Html.Raw(HttpUtility.JavaScriptStringEncode(T("Admin.Promotions.Discounts.Requirements.FailedToSave").Text))');
+                }
+            });
+        });
+    });
+</script>
+
+<table class="adminContent">
+	<tr>
+		<td class="adminTitle">
+			@Html.NopLabelFor(model => model.BuyQuantity):
+		</td>
+		<td class="adminData">
+			@Html.EditorFor(model => model.BuyQuantity)
+		</td>
+	</tr>
+	<tr>
+		<td class="adminTitle">
+			@Html.NopLabelFor(model => model.GetQuantity):
+		</td>
+		<td class="adminData">
+			@Html.EditorFor(model => model.GetQuantity)
+		</td>
+	</tr>
+
+	<tr>
+		<td class="adminTitle">
+		</td>
+		<td class="adminData">
+			<input type="button" id="saveBuyXGetYRequirement@(Model.RequirementId)" class="k-button" value="@T("Admin.Common.Save")"  width="100"/>
+			<div id="pnl-save-requirement-result@(Model.RequirementId)" style="display:none;">@T("Admin.Promotions.Discounts.Requirements.Saved")</div>
+		</td>
+	</tr>
+</table>

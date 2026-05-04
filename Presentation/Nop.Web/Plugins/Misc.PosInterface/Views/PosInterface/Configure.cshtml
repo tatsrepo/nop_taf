@@ -1,0 +1,359 @@
+﻿@{Layout = "";}
+@model SettingsModel
+@using Nop.Plugin.Misc.PosInterface.Models;
+@using Nop.Web.Framework;
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+    <table class="adminContent">
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.Username):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.Username)
+                @Html.ValidationMessageFor(model => model.Username)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.Password):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.Password)
+                @Html.ValidationMessageFor(model => model.Password)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.SizeAttributeId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.SizeAttributeId)
+				@Html.ValidationMessageFor(model => model.SizeAttributeId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.TaskIdId):</td>
+			<td class="adminData">
+				@Model.TaskIdId
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.NewCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.NewCategoryId)
+				@Html.ValidationMessageFor(model => model.NewCategoryId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.PurgeAfter):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.PurgeAfter)
+				@Html.ValidationMessageFor(model => model.PurgeAfter)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.SizeUpd):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.SizeUpd)
+				@Html.ValidationMessageFor(model => model.SizeUpd)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.MensCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MensCategoryId)
+				@Html.ValidationMessageFor(model => model.MensCategoryId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.MensRecentlyAddedCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MensRecentlyAddedCategoryId)
+				@Html.ValidationMessageFor(model => model.MensRecentlyAddedCategoryId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.MensOnSaleCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MensOnSaleCategoryId)
+				@Html.ValidationMessageFor(model => model.MensOnSaleCategoryId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.WomensCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.WomensCategoryId)
+				@Html.ValidationMessageFor(model => model.WomensCategoryId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.WomensRecentlyAddedCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.WomensRecentlyAddedCategoryId)
+				@Html.ValidationMessageFor(model => model.WomensRecentlyAddedCategoryId)
+			</td>
+		</tr>
+		<tr>
+			<td class="adminTitle">@Html.NopLabelFor(model => model.WomensOnSaleCategoryId):</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.WomensOnSaleCategoryId)
+				@Html.ValidationMessageFor(model => model.WomensOnSaleCategoryId)
+			</td>
+		</tr>
+
+		<tr>
+			<td colspan="2">
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+	</table>
+
+	<p>Service installed at: <a href="/Plugins/Misc.PosInterface/PosInterface.asmx">/Plugins/Misc.PosInterface/PosInterface.asmx</a></p>
+}
+
+<hr />
+<h1>Size Range (No Show)</h1>
+<p>Please contact Today Software if you require additional size range (has to be done in database)</p>
+<br />
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">POS Department</th>
+		<th width="80%">Size</th>
+	</tr>
+	@{
+		try
+		{
+			foreach (var szRange in Model.SizeRange)
+			{
+				<tr>
+					<td>@szRange.Dept</td>
+					<td>@szRange.Size</td>
+				</tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+<br />
+<hr />
+<br />
+<h1>Mappings</h1>
+<p>Please contact Today Software if you require additional changes to mappings (has to be done in database)</p>
+
+<h2>Department category mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Department" && i.ToType == "Category"))
+			{
+				<tr>
+					<td>@item.FromKey</td>
+					<td>@item.ToItem</td>
+				</tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Class category mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Class" && i.ToType == "Category"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Subclass category mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Subclass" && i.ToType == "Category"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+<h2>Brand category mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Group1" && i.ToType == "Category"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Arch category mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Group2" && i.ToType == "Category"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Department attribute mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Department" && i.ToType == "AttributeOption"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Class attribute mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Class" && i.ToType == "AttributeOption"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Subclass attribute mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Subclass" && i.ToType == "AttributeOption"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Brand attribute mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Group1" && i.ToType == "AttributeOption"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>
+
+<h2>Arch attribute mappings</h2>
+<table style="width:100%;" border="1" cellpadding="5">
+	<tr>
+		<th width="20%">From</th>
+		<th width="80%">To</th>
+	</tr>
+
+	@{
+		try
+		{
+			foreach (var item in Model.Items.Where(i => i.FromType == "Group2" && i.ToType == "AttributeOption"))
+			{
+				<tr><td>@item.FromKey</td><td>@item.ToItem</td></tr>
+			}
+		}
+		catch (Exception ex)
+		{
+			<tr><td>Error</td><td>@ex.Message</td></tr>
+		}
+	}
+</table>

@@ -1,0 +1,63 @@
+﻿@model CheckoutConfirmModel
+@using Nop.Web.Models.Checkout;
+<div class="checkout-data">
+	@Html.Widget("op_checkout_confirm_top")
+	<div class="section confirm-order">
+		<div>
+			@if (!String.IsNullOrEmpty(Model.MinOrderTotalWarning))
+			{
+				<span class="min-order-warning">@Model.MinOrderTotalWarning</span>
+			}
+		</div>
+	</div>
+	@Html.Widget("op_checkout_confirm_bottom")
+	<div class="section order-summary">
+		@Html.Action("OrderSummary", "ShoppingCart", new { prepareAndDisplayOrderReviewData = true })
+	</div>
+
+	@if (Model.Warnings.Count > 0)
+	{
+		<br /><br />
+		<div class="message-error">
+			<ul>
+				@foreach (var warning in Model.Warnings)
+				{
+					<li>@warning</li>
+				}
+			</ul>
+		</div>
+		<br /><br />
+	}
+
+	@if (String.IsNullOrEmpty(Model.MinOrderTotalWarning) && Model.TermsOfServiceOnOrderConfirmPage)
+	{
+		<div id="terms-of-service-warning-box" title="@T("Checkout.TermsOfService")" style="display:none;">
+			<p>@T("Checkout.TermsOfService.PleaseAccept")</p>
+		</div>
+		<div class="terms-of-service">
+			<input id="termsofservice" type="checkbox" name="termsofservice" />
+			<span>@T("Checkout.TermsOfService.IAccept")<a class="read" onclick="javascript:OpenWindow('@Url.RouteUrl("TopicPopup", new { SystemName = "conditionsofuse" })', 450, 500, true)">@T("Checkout.TermsOfService.Read")</a></span>
+		</div>
+	}
+</div>
+
+<!-- Start Google Code for Purchase Conversion Page -->
+<script type="text/javascript">
+	// <![CDATA[
+	var google_conversion_id = 969815745;
+	var google_conversion_language = "en";
+	var google_conversion_format = "3";
+	var google_conversion_color = "ffffff";
+	var google_conversion_label = "sy3ECPftnmMQwe24zgM";
+	var google_conversion_value = 50.00;
+	var google_conversion_currency = "NZD";
+	var google_remarketing_only = false;
+	// ]]>
+</script>
+<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js"></script>
+<noscript>
+	<div style="display:inline;">
+		<img height="1" width="1" style="border-style:none;" alt="" src="//www.googleadservices.com/pagead/conversion/969815745/?value=50.00&amp;currency_code=NZD&amp;label=sy3ECPftnmMQwe24zgM&amp;guid=ON&amp;script=0" />
+	</div>
+</noscript>
+<!-- End Google Code for Purchase Conversion Page -->

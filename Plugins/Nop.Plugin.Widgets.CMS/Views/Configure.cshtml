@@ -1,0 +1,114 @@
+﻿@model ConfigurationModel
+@using Nop.Plugin.Widgets.CMS.Models;
+@using Nop.Web.Framework;
+@Html.Action("StoreScopeConfiguration", "Setting", new { area = "Admin" })
+
+
+
+<style>
+    fieldset {margin-top:4px; }
+    .rightDiv { float:left;}
+    .leftDiv {float:left; margin-right:20px;}
+</style>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <table class="adminContent">
+        <tr>
+            <td><h2>Menu Setup</h2></td>
+        </tr>
+        <tr>
+            <td>
+                <fieldset>
+                    <legend><strong>@T("Plugins.Widgets.CMS.Configure.MegaMenu.Title")</strong></legend>
+                    <table class="adminContent">
+                        <tr>
+                            <td class="adminTitle">
+                                @Html.NopLabelFor(model => model.MegaMenuTitle):
+                            </td>
+                            <td class="adminData">
+                                @Html.EditorFor(x => x.MegaMenuTitle)
+                                @Html.ValidationMessageFor(model => model.MegaMenuTitle)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="adminTitle">
+                                @Html.NopLabelFor(model => model.MegaMenuValues):
+                            </td>
+                            <td class="adminData">
+                                @Html.DropDownList("MegaMenuId", Model.MegaMenuValues)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="adminTitle">
+                                @Html.NopLabelFor(model => model.PagesMenuItemsToDisplay):
+                            </td>
+                            <td class="adminData">
+                                @Html.EditorFor(model => model.PagesMenuItemsToDisplay)
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+            <td>
+                <fieldset>
+                    <legend><strong>@T("Plugins.Widgets.CMS.Configure.BlockMenu.Title")</strong></legend>
+                    <table class="adminContent">
+                        <tr>
+                            <td class="adminTitle">
+                                @Html.NopLabelFor(model => model.BlockMenuTitle):
+                            </td>
+                            <td class="adminData">
+                                @Html.EditorFor(x => x.BlockMenuTitle)
+                                @Html.ValidationMessageFor(model => model.BlockMenuTitle)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="adminTitle">
+                                @Html.NopLabelFor(model => model.BlockMenuValues):
+                            </td>
+                            <td class="adminData">
+                                @Html.DropDownList("BlockMenuId", Model.BlockMenuValues)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="adminTitle">
+                                @Html.NopLabelFor(model => model.PagesBlockItemsToDisplay):
+                            </td>
+                            <td class="adminData">
+                                @Html.EditorFor(model => model.PagesBlockItemsToDisplay)
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input type="submit" name="save" class="k-button" value="@T("Admin.Common.Save")" />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center">
+                <a href="@Url.RouteUrl("Plugin.Widgets.CMS.List")" class="plugin-button plugin-button-configure">Create / Edit CSM Pages</a>
+            </td>
+        </tr>
+    </table>   
+}
+<div>
+    <h2>Menu options</h2>
+    <ul>
+        <li>Menu can be set to none</li>
+        <li>Top menu design is set for Nop Default Clean theme</li>
+    </ul>
+
+    <h2>Page Options</h2>
+    <ul>
+        <li>Add layouts (none, one, two or three columns)</li>
+        <li>Add custom CSS and JS files (follow instructions on properties page)</li>
+        <li><a href="@Url.RouteUrl("Plugin.Widgets.CMS.List")">Create / Edit CSM Pages</a></li>
+
+    </ul>
+</div>
+   
+

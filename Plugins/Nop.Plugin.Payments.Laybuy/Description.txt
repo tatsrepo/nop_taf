@@ -1,0 +1,8 @@
+﻿Group: Payment methods
+FriendlyName: Laybuy
+SystemName: Payments.Laybuy
+Version: 1.0
+SupportedVersions: 3.60
+Author: Today Software
+DisplayOrder: 1
+FileName: Nop.Plugin.Payments.Laybuy.dll

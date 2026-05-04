@@ -1,0 +1,105 @@
+﻿@model LoginModel
+@using Nop.Web.Models.Customer;
+@using Nop.Core;
+@using Nop.Core.Infrastructure;
+@{
+	Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+	//title
+	Html.AddTitleParts(T("PageTitle.Login").Text);
+
+	//register URL with return URL (if specified)
+	var registerUrl = Url.RouteUrl("ClubFitRegistration");
+	if (!String.IsNullOrEmpty(this.Context.Request.QueryString["returnUrl"]))
+	{
+		var webHelper = EngineContext.Current.Resolve<IWebHelper>();
+		registerUrl = webHelper.ModifyQueryString(registerUrl, "returnurl=" + HttpUtility.UrlEncode(this.Context.Request.QueryString["returnUrl"]), null);
+	}
+}
+<div class="page login-page">
+	<h1>Login</h1>
+	<div class="page-body">
+		<div class="row customer-blocks">
+			<div class="col-sm-6 returning-wrapper">
+				@using (Html.BeginForm())
+				{
+					var validationSummary = Html.ValidationSummary(true, T("Account.Login.Unsuccessful").Text);
+
+					<div class="form-fields">
+						<span style="font-family:DinotBold;font-size:30px;font-weight:bold;color:#ee2d3d;padding-left:10px;">existing ClubFit™ members</span>
+						<br /><br />
+						<div style="padding-left:15px;">
+							If you are a ClubFit member simply login using your ClubFit Number or<br />
+							email address and password to access the latest offers and more.
+							<br /><br />
+							<a href="ClubFit">
+								<div style="font-weight:bold;padding-left:3px;">
+									If you are a ClubFit member logging in for the first time,
+									<br />
+									click here to create a password.
+								</div>
+							</a>
+							<br />
+						</div>
+						<div class="inputs">
+							<label for="EMail">ClubFit Number :<br/>or eMail :</label>
+							@{ Html.EnableClientValidation(false); }
+							@Html.TextBoxFor(m => m.Email, new { @value = "", @id = "email", @type = "text", autofocus = "autofocus" })
+							@{ Html.EnableClientValidation(true); }
+						</div>
+
+						<div class="inputs">
+							@Html.LabelFor(m => m.Password, new { }, ":")
+							@Html.PasswordFor(m => m.Password, new { @class = "password" })
+						</div>
+
+						<div class="inputs reversed">
+							@Html.CheckBoxFor(m => m.RememberMe)
+							@Html.LabelFor(m => m.RememberMe)
+							<span class="forgot-password">
+								@Html.RouteLink("Forgot your password?", "PasswordRecovery")
+							</span>
+						</div>
+						<div class="buttons">
+							<input type="submit" class="button-1 rounded-button" value="Login" />
+						</div>
+
+					</div>
+					
+					@Html.ValidationMessageFor(m => m.Email)
+					@Html.ValidationMessageFor(m => m.Password)
+					
+					if (!MvcHtmlString.IsNullOrEmpty(validationSummary))
+					{
+						<div class="message-error">@validationSummary</div>
+					}
+				}
+			</div>
+			<div class="col-sm-6 new-wrapper register-block">
+				@Html.Action("TopicBlock", "Topic", new { systemName = "LoginPageRightPanel" })
+				@*<div class="text">
+					<br />
+					<span style="font-family:DinotBold;font-size:30px;font-weight:bold;color:#ee2d3d;">become a ClubFit™ member</span>
+					<br /><br />
+					If you shop at The Athlete's Foot, why not be rewarded for it? This program is our way of saying thankyou for your loyalty, and rewards you and your family each time you shop with us.
+					<br /><br />
+					<div class="des">
+						<ul>
+							<li>Exclusive offers </li>
+							<li>Earn points for every dollar you spend </li>
+							<li>Product launch previews </li>
+							<li>Invitations to special events  </li>
+							<li>Invitations to special events  </li>
+							<li>ClubFit Members only competitions</li>
+						</ul>
+					</div>
+					It costs you nothing to join and only a few minutes to sign up. And to enjoy the benefits, all you have to do is shop!
+					<br /><br />
+					<div class="buttons">
+						<input type="button" class="button-1 rounded-button" onclick="location.href='register'" value="Join ClubFit™" />
+					</div>
+				</div>
+			</div>*@
+	</div>
+	</div>
+</div>

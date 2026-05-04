@@ -1,0 +1,8 @@
+﻿Group: Widgets
+FriendlyName: Content Management System
+SystemName: Widgets.CMS
+Version: 1.10
+SupportedVersions: 3.60
+Author: hezy ziv
+DisplayOrder: 1
+FileName: Nop.Plugin.Widgets.CMS.dll

@@ -1,0 +1,36 @@
+﻿@{
+	Layout = "";
+ }
+@model SettingsModel
+
+@using Nop.Plugin.Misc.GiftVoucherInterface.Models;
+@using Nop.Web.Framework;
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+    <table class="adminContent">
+        <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.VoucherType):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(model => model.VoucherType)
+                @Html.ValidationMessageFor(model => model.VoucherType)
+            </td>
+        </tr>
+        <tr>
+            <td class="adminTitle">
+                @Html.NopLabelFor(model => model.ResultValidFor):
+            </td>
+            <td class="adminData">
+                @Html.EditorFor(model => model.ResultValidFor)
+                @Html.ValidationMessageFor(model => model.ResultValidFor)
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+            </td>
+        </tr>
+    </table>
+}

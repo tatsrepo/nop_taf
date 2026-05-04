@@ -1,0 +1,12 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# output
+/bin/*
+/obj/*
+/packages/*
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+*.~*

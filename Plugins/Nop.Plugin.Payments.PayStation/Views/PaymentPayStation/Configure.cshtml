@@ -1,0 +1,71 @@
+﻿@{
+	Layout = "";
+}
+@model ConfigurationModel
+@using Nop.Plugin.Payments.PayStation.Models;
+@using Nop.Web.Framework;
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.PayStationId):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.PayStationId)
+				@Html.ValidationMessageFor(model => model.PayStationId)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.GatewayId):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.GatewayId)
+				@Html.ValidationMessageFor(model => model.GatewayId)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.Url):
+			</td>
+			<td class="adminData">
+				@Html.TextBoxFor(model => model.Url, new { style = "width:100%;border-radius:4px;height:2.00em;border-style:solid;" })
+				@Html.ValidationMessageFor(model => model.Url)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.TestMode):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.TestMode)
+				@Html.ValidationMessageFor(model => model.TestMode)
+			</td>
+		</tr>
+
+		@*WDV032*@
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.MediaId):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.MediaId)
+				@Html.ValidationMessageFor(model => model.MediaId)
+			</td>
+		</tr>
+
+		<tr>
+			<td class="adminTitle"></td>
+			<td class="adminData">
+				<br /><br />
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+	</table>
+}

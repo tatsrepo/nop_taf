@@ -1,0 +1,37 @@
+﻿@model CustomerNavigationModel
+@using Nop.Web.Models.Customer;
+<div class="block block-account-navigation">
+	<div class="title">
+		<strong>@T("Account.Navigation")</strong>
+	</div>
+	<div class="listbox">
+		<ul class="list">
+			<li>
+				<a href="@Url.RouteUrl("CustomerInfo")" class="@if (Model.SelectedTab == CustomerNavigationEnum.Info){<text>active</text>}else{<text>inactive</text>}">Dashboard</a>
+			</li>
+			<li>
+				<a href="@Url.RouteUrl("CustomerAddresses")" class="@if (Model.SelectedTab == CustomerNavigationEnum.Addresses){<text>active</text>}else{<text>inactive</text>}">Address Book</a>
+			</li>
+			<li>
+				<a href="@Url.RouteUrl("CustomerOrders")" class="@if (Model.SelectedTab == CustomerNavigationEnum.Orders){<text>active</text>}else{<text>inactive</text>}">Order History</a>
+			</li>
+			<li>
+				<a href="/wishlist" class="inactive">My Wishlist</a>
+			</li>
+@*
+			<li>
+				<a href="@Url.RouteUrl("CustomerInfo")" class="@if (Model.SelectedTab == CustomerNavigationEnum.Info){<text>active</text>}else{<text>inactive</text>}">ClubFit Loyalty Points</a>
+			</li>
+*@
+			<li>
+				<a href="/faq" class="inactive">Customer Service</a>
+			</li>
+			<li>
+				<a href="/compareproducts" class="inactive">Compare Products</a>
+			</li>
+			<li>
+				<a href="@Url.RouteUrl("CustomerChangePassword")" class="@if (Model.SelectedTab == CustomerNavigationEnum.ChangePassword){<text>active</text>}else{<text>inactive</text>}">Change Password</a>
+			</li>
+		</ul>
+	</div>
+</div>

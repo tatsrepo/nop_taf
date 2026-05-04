@@ -1,0 +1,32 @@
+﻿@model IList<CMSPageModel>
+@using Nop.Plugin.Widgets.CMS.Models;
+@using Nop.Web.Framework.UI;
+@{
+    Layout = "~/Views/Shared/_ColumnsTwo.cshtml";
+
+    //title
+    Html.AddTitleParts(T("Plugins.Widgets.CMS.Megamenu.Title").Text);
+}
+<style>
+    .page-list-page .page-list li {display: inline;}
+    .page-list-page .page-list li a {text-decoration: none;margin: 0 2px 0 0;}
+    .page-list-page .page-title {border-bottom: 0 none;clear: both;}
+</style>
+<div class="page page-list-page">
+    <div class="page-title">
+        <h1>@T("Plugins.Widgets.CMS.Megamenu.Title")</h1>
+    </div>
+    <div class="page-body">
+        @if (Model.Count > 0)
+        {
+            <ul class="page-list">
+                @foreach (var item in Model)
+                {
+                    <li>
+                        <a href="@Url.RouteUrl("CMSPage", new {SeName = item.SeName })">@item.Name</a>  &nbsp;&nbsp;|&nbsp;&nbsp;
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

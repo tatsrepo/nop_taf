@@ -1,0 +1,11 @@
+﻿@{
+    Layout = "";
+}
+
+@Html.Action("StoreScopeConfiguration", "Setting", new { area = "Admin" })
+
+<h1>@T("Plugins.Widgets.Carousel.Configure.Title")</h1>
+<div>
+    @T("Plugins.Widgets.Carousel.Configure.Message")
+</div>
+<a href="@Url.RouteUrl("Plugin.Widgets.Carousel.List")">@T("Plugins.Widgets.Carousel.Configure.Link")</a>

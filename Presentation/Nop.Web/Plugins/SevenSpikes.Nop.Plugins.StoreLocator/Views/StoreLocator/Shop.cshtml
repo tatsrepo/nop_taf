@@ -1,0 +1,76 @@
+﻿@using SevenSpikes.Nop.Plugins.StoreLocator
+@model SevenSpikes.Nop.Plugins.StoreLocator.Models.ShopModel
+@{
+	Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+	//title, meta
+	Html.AddTitleParts(!String.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
+	Html.AddMetaDescriptionParts(Model.MetaDescription);
+	Html.AddMetaKeywordParts(Model.MetaKeywords);
+
+	Html.AddScriptParts("~/Scripts/jquery.magnific-popup.js");
+	Html.AddCssFileParts("~/Content/magnific-popup/magnific-popup.css");
+
+	var supportRtl = this.ShouldUseRtlTheme();
+
+	Html.AddCssFileParts("~/Plugins/SevenSpikes.Nop.Plugins.StoreLocator/Themes/" + Model.Theme + "/Content/StoreLocator.css");
+	if (supportRtl)
+	{
+		Html.AddCssFileParts("~/Plugins/SevenSpikes.Nop.Plugins.StoreLocator/Themes/" + Model.Theme + "/Content/StoreLocator.rtl.css");
+	}
+
+	Html.AddScriptParts("~/Plugins/SevenSpikes.Core/Scripts/SevenSpikesExtensions.js");
+	Html.AddScriptParts("~/Plugins/SevenSpikes.Nop.Plugins.StoreLocator/Scripts/StoreLocatorShop.min.js");
+
+	bool doesShopHasCoordinates = !string.IsNullOrWhiteSpace(Model.Latitude) && !string.IsNullOrWhiteSpace(@Model.Longitude);
+	bool doesShopHasImage = Model.ShopImages.Count > 0;
+}
+
+<div class="page shop-page">
+	<div class="page-title">
+		<h1>@Model.Name</h1>
+		<div class="back-to-all-shops rounded">
+			<a href="@Url.RouteUrl(Constants.AllShopsRouteName)">Back to all stores</a>
+		</div>
+	</div>
+	<div class="page-body">
+		@if (doesShopHasImage || doesShopHasCoordinates)
+		{
+			<div class="shop-map-images">
+				@if (doesShopHasCoordinates)
+				{
+					<div class="shop-map">
+						<div id="shop-map-holder"></div>
+						<a class="get-directions-to-shop">@T("SevenSpikes.StoreLocator.Public.ShowDirections")</a>
+					</div>
+					<div id="directions-panel"></div>
+					<input type="hidden" class="shop-coordinates" data-latitude="@Model.Latitude" data-longitude="@Model.Longitude" value="1" />
+					<input type="hidden" class="shop-resources" data-youarehere="@T("SevenSpikes.StoreLocator.Public.YouAreHere")"
+						   data-accuracy="@T("SevenSpikes.StoreLocator.Public.Accuracy")"
+						   data-geolocationnotsupported="@T("SevenSpikes.StoreLocator.Public.GeoLocationNotSupported")"
+						   data-pathtoimages="@Constants.PathToImagesFolder"
+						   data-units="@Model.StoreLocatorSettings.UnitsSystem.ToString()"
+						   value="1" />
+				}
+			</div>
+		}
+		<div class="shop-info">
+			@if (!string.IsNullOrWhiteSpace(Model.FullDescription))
+			{
+				<div class="shop-full-description">@Html.Raw(Model.FullDescription)</div>
+			}
+			@if (Model.TagsList.Count > 0)
+			{
+				<div class="tags">
+					<label class="tags-label">@T("SevenSpikes.StoreLocator.Public.TagsTitle")</label>
+					<ul class="tag-list">
+						@foreach (var tag in Model.TagsList)
+						{
+							<li class="tag-item">@tag</li>
+						}
+					</ul>
+				</div>
+			}
+		</div>
+	</div>
+</div>

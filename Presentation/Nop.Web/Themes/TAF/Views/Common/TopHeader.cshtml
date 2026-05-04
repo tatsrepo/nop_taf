@@ -1,0 +1,60 @@
+﻿@model HeaderLinksModel
+@using Nop.Web.Models.Common;
+<div class="topheader-links">
+	<div class="topheader-texts">
+		@if (Model.IsCustomerImpersonated)
+		{
+			<div class="impersonate">
+				<span>@string.Format("Impersonated as {0}", Model.ImpersonatedCustomerEmailUsername)</span>
+				<a href="@Url.RouteUrl("Logout")" class="finish-impersonation" title="@T("Account.ImpersonatedAs.Finish.Hint")">Finish Impersonating :&nbsp;&nbsp;</a>
+			</div>
+		}
+		<ul>
+			@if (Model.DisplayAdminLink)
+			{
+				<li><a href="@Url.Content("~/admin")" class="administration">ADMIN</a></li>
+				<li>/</li>
+			}
+			@*WDV008*@
+			@*
+			@if (Model.IsHealthPro)
+			{
+				<li><a href="@Url.Content("~/healthpro")" class="administration">HEALTH PRO</a></li>
+				<li>/</li>
+			}
+			*@
+			<li><a href="/contact-us-2">CONTACT US</a></li>
+			<li>/</li>
+			<li><a href="/help">CUSTOMER SERVICE</a></li>
+			<li>/</li>
+			<li><a href="/aboutclubfit">ABOUT US</a></li>
+			<li>/</li>
+			@if (Model.IsAuthenticated)
+			{
+				<li><a href="/customer/info">MY ACCOUNT</a></li>
+				<li>/</li>
+			}
+			<li><a href="#">FREEPHONE 0800 237 834</a></li>
+		</ul>
+@*
+		<div style="padding:0 !important;">
+			<div>
+				<a class="nzmpa" href="http://www.nzmpa.org.nz">
+					<img style="max-width:100%;" src="~/Themes/TAF/Content/images/nzmpa.jpg" />
+				</a>
+			</div>
+			<div style="float:right;font-family:Arial, Helvetica, sans-serif;font-size: 11px;font-weight:normal !important;margin-top:10px !important;margin-right:22px !important;color:#444">
+				PROUDLY PARTNERING WITH
+			</div>
+		</div>
+*@
+	</div>
+	<div class="mobile-topheader-text" style="text-align:center; width:100%;">
+		FREE SHIPPING AND RETURNS ON ALL ORDERS
+		<br/>
+		<span style="font-weight:normal !important;">
+			GET IT NOW, PAY LATER. PAY BY LAYBUY OR AFTERPAY
+		</span>
+
+	</div>
+</div>

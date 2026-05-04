@@ -1,0 +1,54 @@
+﻿@model ProductOverviewModel
+@using Nop.Core
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Tax
+@using Nop.Core.Infrastructure
+@using Nop.Web.Models.Catalog;
+@{
+	var addtowishlistlink = Url.RouteUrl("AddProductToCart-Catalog", new { productId = Model.Id, shoppingCartTypeId = (int)ShoppingCartType.Wishlist, quantity = 1 });
+	var addtocomparelink = Url.RouteUrl("AddProductToCompare", new { productId = Model.Id });
+}
+<div class="product-item" data-productid="@Model.Id">
+	@if (Model.IsNew)
+	{
+		<img class="newitembanner" src="~/Themes/TAF/Content/images/newitem.png" />
+	}
+	@if (Model.IsSale)
+	{
+		<img class="saleitembanner" src="~/Themes/TAF/Content/images/saleitem.png" />
+	}
+	<div class="catalog-product-picture">
+		<a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })" title="@Model.DefaultPictureModel.Title">
+			<img alt="@Model.DefaultPictureModel.AlternateText" src="@Model.DefaultPictureModel.ImageUrl" title="@Model.DefaultPictureModel.Title" />
+		</a>
+	</div>
+	<div class="details">
+		<h2 class="product-title">
+			<a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })">@Model.Name</a>
+		</h2>
+		<div class="description">@Html.Raw(Model.ShortDescription)</div>
+	</div>
+	<div class="add-info">
+		<div class="prices">
+			@if (!String.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+			{
+				<span class="price old-price">@Model.ProductPrice.OldPrice</span>
+				<span class="price actual-price" style="float:right;margin-right: 20px;">@Model.ProductPrice.Price</span>
+			}
+			else
+			{
+				<span class="price actual-price">@Model.ProductPrice.Price</span>
+			}
+		</div>
+	</div>
+	<div class="buttons">
+		@if (!Model.ProductPrice.DisableWishlistButton)
+		{
+			<input type="button" value="" title="@T("ShoppingCart.AddToWishlist")" class="button-2 add-to-wishlist-button" onclick="AjaxCart.addproducttocart_catalog('@addtowishlistlink');return false;">
+		}
+		@if (!Model.ProductPrice.DisableAddToCompareListButton)
+		{
+			<input type="button" value="" title="@T("ShoppingCart.AddToCompareList")" class="button-2 add-to-compare-list-button" onclick="AjaxCart.addproducttocomparelist('@addtocomparelink');return false;" />
+		}
+	</div>
+</div>

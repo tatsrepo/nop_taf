@@ -1,0 +1,23 @@
+﻿@model CMSPageModel
+@using Nop.Plugin.Widgets.CMS.Models;
+@using Nop.Web.Framework;
+@{
+    Layout = "~/Administration/Views/Shared/_AdminLayout.cshtml";
+    //page title
+    ViewBag.Title = T("Plugins.Widgets.CMS.Pages.AddNew").Text;
+}
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "page-form" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="section-header">
+        <div class="title">
+            <img src="@Url.Content("~/Administration/Content/images/ico-catalog.png")" alt="" />
+            @T("Plugins.Widgets.CMS.Pages.AddNew") @Html.ActionLink("(" + T("Plugins.Widgets.CMS.Pages.BackToList") + ")", "List")
+        </div>
+        <div class="options">
+            <input type="submit" name="save" class="k-button" value="@T("Admin.Common.Save")" />
+            <input type="submit" name="save-continue" class="k-button" value="@T("Admin.Common.SaveContinue")" />
+        </div>
+    </div>
+    @Html.Partial("~/Plugins/Widgets.CMS/Views/_CreateOrUpdate.cshtml", Model)
+}

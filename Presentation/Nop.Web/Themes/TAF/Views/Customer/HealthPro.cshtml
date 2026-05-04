@@ -1,0 +1,103 @@
+﻿@*WDV007*@
+@using Nop.Web.Models.Customer;
+@model HealthProModel
+@{
+	Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+	Html.AddTitleParts("Health Professional member maintenance");
+}
+<div class="page login-page">
+	<h1>Health Professional Client Registrations</h1>
+	@using (Html.BeginForm())
+	{
+		<div class="returning-wrapper">
+			@using (Html.BeginForm())
+			{
+				<div class="form-fields">
+					<div class="inputs">
+						<label for="Name" style="font-weight:bold !important;margin-top: 5px;">Name :</label>
+						@Html.EditorFor(model => model.Name)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.Name)
+					</div>
+
+					<div class="inputs">
+						<label for="Address" style="font-weight:bold !important;margin-top: 5px;">Address :</label>
+						@Html.EditorFor(model => model.Address)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.Address)
+
+					</div>
+
+					<div class="inputs">
+						<label for="Phone" style="font-weight:bold !important;margin-top: 5px;">Phone :</label>
+						@Html.EditorFor(model => model.Phone)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.Phone)
+					</div>
+
+					<div class="inputs">
+						<label for="EMail" style="font-weight:bold !important;margin-top: 5px;">eMail :</label>
+						@Html.EditorFor(model => model.EMail)
+						@Html.RequiredHint()
+						@Html.ValidationMessageFor(model => model.EMail)
+					</div>
+
+					<div class="inputs">
+						<label for="ClubFitMember" style="font-weight:bold !important;margin-top: 5px;">ClubFit Member? :</label>
+						@Html.EditorFor(model => model.ClubFitMember)
+						@Html.ValidationMessageFor(model => model.ClubFitMember)
+
+					</div>
+
+					<div class="inputs">
+						<label for="BGInformation" style="font-weight:bold !important;margin-top: 5px;">Background Info :</label>
+						@Html.EditorFor(model => model.BGInformation, new { height = "100px" })
+					</div>
+
+					<div class="inputs">
+						<label for="radio_1" style="font-weight:bold;margin-top: 5px;">Recommended Shoe:</label>
+						@Html.RadioButtonFor(model => model.RecommendedShoe, new { id = "radio_1" })
+						<label for="radio_1" style="text-align: left;">&nbsp;&nbsp;Cushion Neutral</label><br />
+
+						<label style="margin-top: 5px"></label>
+						@Html.RadioButtonFor(model => model.RecommendedShoe, new { id = "radio_2" })
+						<label for="radio_2" style="text-align: left;">&nbsp;&nbsp;Stable Neutral</label><br />
+
+						<label style="margin-top: 5px"></label>
+						@Html.RadioButtonFor(model => model.RecommendedShoe, new { id = "radio_3" })
+						<label for="radio_3" style="text-align: left;">&nbsp;&nbsp;Mild Supportive</label><br />
+
+						<label style="margin-top: 5px"></label>
+						@Html.RadioButtonFor(model => model.RecommendedShoe, new { id = "radio_4" })
+						<label for="radio_4" style="text-align: left;">&nbsp;&nbsp;Moderate-Max Supportive</label><br />
+
+						<label style="margin-top: 5px"></label>
+						@Html.RadioButtonFor(model => model.RecommendedShoe, new { id = "radio_5" })
+						<label for="radio_5" style="text-align: left;">&nbsp;&nbsp;TAF Discretion</label><br />
+					</div>
+
+					<div class="inputs">
+						<label for="Shoe1" style="font-weight:bold !important;margin-top: 5px;">List of shoes required :</label>
+						@Html.EditorFor(model => model.Shoe1)
+					</div>
+					<div class="inputs">
+						<label for="Shoe2" style="font-weight:bold !important;margin-top: 5px;"></label>
+						@Html.EditorFor(model => model.Shoe2)
+					</div>
+					<div class="inputs">
+						<label for="Shoe3" style="font-weight:bold !important;margin-top: 5px;"></label>
+						@Html.EditorFor(model => model.Shoe3)
+					</div>
+					<div class="inputs">
+						<label for="Shoe4" style="font-weight:bold !important;margin-top: 5px;"></label>
+						@Html.EditorFor(model => model.Shoe4)
+					</div>
+
+					<div class="buttons">
+						<input type="submit" class="button-1 rounded-button" value="Submit" />
+					</div>
+				</div>
+			}
+		</div>
+	}
+</div>

@@ -1,0 +1,128 @@
+﻿@model ProductDetailsModel
+@using Nop.Core
+@using Nop.Core.Domain.Seo;
+@using Nop.Core.Infrastructure;
+@using Nop.Services.Localization;
+@using Nop.Web.Models.Catalog;
+@{
+	Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+	//title, meta
+	Html.AddTitleParts(!String.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name); //WDV003
+	Html.AddMetaDescriptionParts(Model.MetaDescription);
+	Html.AddMetaKeywordParts(Model.MetaKeywords);
+
+	var seoSettings = EngineContext.Current.Resolve<SeoSettings>();
+
+	//canonical URL
+	if (seoSettings.CanonicalUrlsEnabled)
+	{
+		var productUrl = Url.RouteUrl("Product", new { SeName = Model.SeName }, this.Request.Url.Scheme);
+		Html.AddCanonicalUrlParts(productUrl);
+	}
+
+	//open graph META tags
+	if (seoSettings.OpenGraphMetaTags)
+	{
+		var storeName = EngineContext.Current.Resolve<IStoreContext>().CurrentStore.GetLocalized(x => x.Name);
+		Html.AddHeadCustomParts("<meta property=\"og:type\" content=\"product\" />");
+		Html.AddHeadCustomParts("<meta property=\"og:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"og:description\" content=\"" + Html.Encode(Model.MetaDescription) + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"og:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"og:url\" content=\"" + Request.Url.AbsoluteUri + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"og:site_name\" content=\"" + Html.Encode(storeName) + "\" />");
+	}
+
+	//Twitter META tags
+	if (seoSettings.TwitterMetaTags)
+	{
+		var storeName = EngineContext.Current.Resolve<IStoreContext>().CurrentStore.GetLocalized(x => x.Name);
+		Html.AddHeadCustomParts("<meta property=\"twitter:card\" content=\"summary\" />");
+		Html.AddHeadCustomParts("<meta property=\"twitter:site\" content=\"" + Html.Encode(storeName) + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"twitter:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"twitter:description\" content=\"" + Html.Encode(Model.MetaDescription) + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"twitter:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+		Html.AddHeadCustomParts("<meta property=\"twitter:url\" content=\"" + Request.Url.AbsoluteUri + "\" />");
+	}
+}
+<!--product breadcrumb-->
+@section Breadcrumb
+{
+	@Html.Partial("_ProductBreadcrumb", Model.Breadcrumb)
+}
+<div class="page product-details-page">
+	<div class="page-body">
+		@using (Html.BeginRouteForm("Product", new { SeName = Model.SeName }, FormMethod.Post, new { id = "product-details-form" }))
+		{
+			<div itemscope itemtype="http://schema.org/Product" data-productid="@Model.Id">
+				<div class="product-essential">
+					<!--product pictures-->
+					<div class="product-name">
+						<h1 itemprop="name">@Model.Name</h1>
+					</div>
+					@Html.Partial("_ProductDetailsPictures", Model)
+					<div class="b4overview" style="position:relative;">
+						<div class="overview">
+							<!--price -->
+							@{
+								var dataDictPrice = new ViewDataDictionary();
+								dataDictPrice.TemplateInfo.HtmlFieldPrefix = string.Format("price_{0}", Model.Id);
+								@Html.Partial("_ProductPrice", Model.ProductPrice, dataDictPrice)
+							}
+
+							<!--attributes-->
+							@{
+								var dataDictAttributes = new ViewDataDictionary();
+								dataDictAttributes.TemplateInfo.HtmlFieldPrefix = string.Format("attributes_{0}", Model.Id);
+								@Html.Partial("_ProductAttributes", Model.ProductAttributes, dataDictAttributes)
+							}
+
+							<!--add to cart-->
+							@{
+								var dataDictAddToCart = new ViewDataDictionary();
+								dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
+								@Html.Partial("_AddToCart", Model.AddToCart, dataDictAddToCart)
+							}
+							<!--delivery-->
+							@Html.Partial("_DeliveryInfo", Model)
+
+							<!--wishlist, compare, email a friend-->
+							<hr />
+							<div class="overview-buttons">
+								@Html.Widget("productdetails_inside_overview_buttons_before", Model.Id)
+
+								<table>
+									<tr>
+										<td style="float:right;">
+											@{
+												var dataDictAddToWishlist = new ViewDataDictionary();
+												dataDictAddToWishlist.TemplateInfo.HtmlFieldPrefix = string.Format("addtocart_{0}", Model.Id);
+												@Html.Partial("_AddToWishlist", Model.AddToCart, dataDictAddToWishlist)
+											}
+										</td>
+										<td>
+											@Html.Partial("_CompareProductsButton", Model)
+										</td>
+									</tr>
+								</table>
+							</div>
+
+							<!--product reviews-->
+							@if (Model.ProductReviewOverview.AllowCustomerReviews)
+							{
+								@Html.Partial("_ProductReviewOverview", Model.ProductReviewOverview)
+							}
+`							<hr class="hide-on-mobile" style="margin-top:10px !important" />
+						</div>
+						<div class="customer-service">
+							CUSTOMER SERVICE 0800 237 834
+						</div>
+					</div>
+				</div>
+				@Html.Partial("_TAFProduct", Model)
+				@Html.Action("ProductsAlsoPurchased", "Product", new { productId = Model.Id })
+				@Html.Action("RelatedProducts", "Product", new { productId = Model.Id })
+			</div>
+		}
+	</div>
+</div>

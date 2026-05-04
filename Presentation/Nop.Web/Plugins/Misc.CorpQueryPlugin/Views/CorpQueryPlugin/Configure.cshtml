@@ -1,0 +1,25 @@
+﻿@{Layout = "";}
+@model Nop.Plugin.Misc.CorpQueryPlugin.Models.SettingsModel
+@using Nop.Web.Framework;
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<table class="adminContent">
+		<tr>
+			<td class="adminTitle">
+				@Html.NopLabelFor(model => model.CorpAddress):
+			</td>
+			<td class="adminData">
+				@Html.EditorFor(model => model.CorpAddress)
+				@Html.ValidationMessageFor(model => model.CorpAddress)
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<button type="submit" name="save" value="save" class="t-button">@T("Admin.Common.Save")</button>
+			</td>
+		</tr>
+	</table>
+}
+<p><a href="/Plugins/CorpQueryPlugin/TestVoucher">Test voucher</a></p>
+<p><a href="/Plugins/CorpQueryPlugin/TestCustomer">Test customer</a></p>

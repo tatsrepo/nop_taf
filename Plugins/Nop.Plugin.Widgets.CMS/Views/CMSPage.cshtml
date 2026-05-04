@@ -1,0 +1,39 @@
+﻿@model CMSPageModel
+@using Nop.Plugin.Widgets.CMS.Models;
+@using System
+@using Nop.Web.Framework.UI
+@using Nop.Core.Domain.Common;
+@using Nop.Core.Domain.Seo;
+@using Nop.Core;
+@using Nop.Core.Infrastructure;
+
+@{
+    Layout = Model.Layout;
+    
+    Html.AddTitleParts(!String.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
+    Html.AddMetaDescriptionParts(Model.MetaDescription);
+    Html.AddMetaKeywordParts(Model.MetaKeywords);
+
+    var cssFileList = Model.cssFileList.Split(',');
+    foreach (var file in cssFileList)
+    {
+        var supportRtl = EngineContext.Current.Resolve<IWorkContext>().WorkingLanguage.Rtl;
+        if (supportRtl)
+        {
+            Html.AddCssFileParts("~/Plugins/Widgets.CMS/Content/" + file + ".rtl.css");
+        }
+        else
+        {
+            Html.AddCssFileParts("~/Plugins/Widgets.CMS/Content/" + file + ".css");
+        }
+    }
+    var jsFileList = Model.jsFileList.Split(',');
+    foreach (var file in jsFileList)
+    {
+        Html.AddScriptParts("~/Plugins/Widgets.CMS/Content/" + file + ".js");
+    }
+}
+
+@Html.Raw(Model.HtmlCode)
+
+     

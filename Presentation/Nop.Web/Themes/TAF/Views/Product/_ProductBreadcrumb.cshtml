@@ -1,0 +1,64 @@
+﻿@model ProductDetailsModel.ProductBreadcrumbModel
+@using Nop.Core.Domain.Common;
+@using Nop.Core.Infrastructure;
+@using Nop.Web.Models.Catalog;
+@{
+    var breadcrumbDelimiter = EngineContext.Current.Resolve<CommonSettings>().BreadcrumbDelimiter;
+}
+@if (Model.Enabled)
+{
+    <div class="breadcrumb">
+        <ul>
+            @Html.Widget("productbreadcrumb_before", Model.ProductId)
+            <li>
+                <span itemscope itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <a href="@Url.RouteUrl("HomePage")" itemprop="url">
+                        <span itemprop="title">@T("Products.Breadcrumb.Top")</span>
+                    </a>
+                </span>
+                <span class="delimiter">@breadcrumbDelimiter</span>
+            </li>
+            @foreach (var category in Model.CategoryBreadcrumb)
+            {
+                <li>
+                    <span itemscope itemtype="http://data-vocabulary.org/Breadcrumb">
+                        <a href="@Url.RouteUrl("Category", new { SeName = category.SeName })" itemprop="url">
+                            <span itemprop="title">@category.Name</span>
+                        </a>
+                    </span>
+                    <span class="delimiter">@breadcrumbDelimiter</span>
+                </li>
+            }
+            <li>
+                <strong class="current-item">@Model.ProductName</strong>
+                @Html.Widget("productbreadcrumb_after", Model.ProductId)
+            </li>
+
+			@if (Model.HeaderLinks.CompareProductsEnabled && Model.HeaderLinks.CompareProductsItems > 0)
+			{
+				<li class="compare">
+					<a href="@Url.RouteUrl("CompareProducts")" class="ico-compare">
+						<span class="wishlist-label">VIEW COMPARED PRODUCTS</span>
+						@if (Model.HeaderLinks.CompareProductsItems > 0)
+						{
+							<span class="wishlist-label"> (@Model.HeaderLinks.CompareProductsItems)</span>
+						}
+					</a>
+				</li>
+			}
+
+			@if (Model.HeaderLinks.IsAuthenticated && Model.HeaderLinks.WishlistEnabled && Model.HeaderLinks.WishlistItems > 0)
+			{
+				<li class="wishlist">
+					<a href="@Url.RouteUrl("Wishlist")" class="ico-wishlist">
+						<span class="wishlist-label">VIEW WISHLIST</span>
+						@if (Model.HeaderLinks.WishlistItems > 0)
+						{
+							<span class="wishlist-label"> (@Model.HeaderLinks.WishlistItems)</span>
+						}
+					</a>
+				</li>
+			}
+        </ul>
+    </div>
+}

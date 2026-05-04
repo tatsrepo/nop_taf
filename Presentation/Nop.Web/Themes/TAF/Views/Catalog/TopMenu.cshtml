@@ -1,0 +1,79 @@
+﻿@model TopMenuModel
+@using Nop.Web.Models.Catalog;
+
+@helper RenderCategoryLine(CategorySimpleModel category, int level, bool responsiveMobileMenu)
+{
+	<li>
+		<a href="@Url.RouteUrl("Category", new { SeName = category.SeName })">
+			@category.Name
+			@if (level > 0)
+			{
+				if (category.SubCategories.Count > 0)
+				{
+					<text>
+						<span style="float:right;">></span>
+					</text>
+				}
+				<text>
+					<hr/>
+				</text>
+			}
+			@if (category.NumberOfProducts.HasValue)
+			{
+				<text> </text>@T("Categories.TotalProducts", category.NumberOfProducts.Value)
+			}
+		</a>
+		@{
+			//subcategories
+			var subCategories = responsiveMobileMenu ?
+				//responsive (all categories)
+				category.SubCategories :
+				//standard design (only categories with "IncludeInTopMenu")
+				category.SubCategories.Where(x => x.IncludeInTopMenu).ToList();
+
+			var levelClass = "";
+			if (level == 0)
+			{
+				levelClass = "first-level";
+			}
+			if (subCategories.Count > 0)
+			{
+				<div class="sublist-toggle"></div>
+				<ul class="sublist @levelClass">
+					@foreach (var subCategory in subCategories)
+					{
+						@RenderCategoryLine(subCategory, level + 1, responsiveMobileMenu)
+					}
+				</ul>
+			}
+		}
+	</li>
+}
+
+<ul class="top-menu">
+	@{
+		var rootCategories = Model.Categories.Where(x => x.IncludeInTopMenu).ToList();
+	}
+
+	@foreach (var category in rootCategories)
+	{
+		@RenderCategoryLine(category, 0, false)
+	}
+@*
+	@foreach (var topic in Model.Topics)
+	{
+		try
+		{
+			<li><a href="@Url.RouteUrl(" topic", new { sename = topic.SeName })">@topic.Name</a></li>
+		}
+		catch
+		{ }
+	}
+*@
+</ul>
+
+<ul class="top-menu-right">
+	<li><a href="perfect-fit">PERFECT FIT</a></li>
+	<li><a href="run-zone">RUN ZONE</a></li>
+	<li><a href="allshops">FIND A STORE</a></li>
+</ul>

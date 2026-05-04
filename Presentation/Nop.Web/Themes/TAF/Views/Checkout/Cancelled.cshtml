@@ -1,0 +1,32 @@
+﻿@model CheckoutCompletedModel
+@using Nop.Web.Models.Checkout;
+@{
+	Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+	//title
+	Html.AddTitleParts(T("PageTitle.Checkout").Text);
+}
+<div class="page checkout-page order-completed-page">
+	<div class="page-title">
+		<h1>Checkout Cancelled</h1>
+	</div>
+	<div class="page-body checkout-data">
+		<div class="section order-completed">
+			<div class="row">
+				<div class="col-sm-2"></div>
+				<div class="col-sm-8 title" style="vertical-align: middle;line-height: 30px;">
+					<strong style="display:block">
+						Your payment has been unsuccesful, no charges have been made.<br />
+						Please try again or use another payment method to complete your order.<br />
+						Your items were returned to the cart.
+					</strong>
+				</div>
+				<div class="col-sm-2"></div>
+			</div>
+			<br /><br />
+			<div class="buttons">
+				<input type="button" value="@T("Checkout.ThankYou.Continue")" class="button-1 order-completed-continue-button rounded" onclick="setLocation('@Url.RouteUrl("orderdetails", new { orderId=Model.OrderId })')" />
+			</div>
+		</div>
+	</div>
+</div>
